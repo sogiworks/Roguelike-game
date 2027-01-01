@@ -1,5 +1,5 @@
 const prefix='chronolith:'+self.registration.scope;
-const version=prefix+'@012-b8dee8d53f00';
+const version=prefix+'@014-0226e8250491';
 const url=name=>new URL(name,self.registration.scope).href;
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(url);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
