@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1240"><title>CHRONOLITH　時の遺跡 | 0.15</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1240"><title>CHRONOLITH　時の遺跡 | Ver.0.16</title>
 <style>:root{--ink:#1d2647;--paper:#f4f6fc;--scar:#5445cd;--dim:#596785;--line:#d9dfed;--jade:#007464;--red:#be3447;--blue:#305dbe;--pad:clamp(12px,4vw,20px);--safe:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px);--min:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Noto Sans CJK JP','Yu Gothic',sans-serif;--number:Arial,'Helvetica Neue',sans-serif;--mono:var(--number);font:14px/1.45 var(--min);color:var(--ink);background:#111936;accent-color:var(--scar);font-variant-numeric:tabular-nums;--shadow:0 2px 5px #2e3c700a,0 1px 2px #2e3c7006;--hero:linear-gradient(106deg,#4255cb,#6241ce)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:auto;max-width:540px;background:var(--paper);-webkit-text-size-adjust:100%;isolation:isolate}
@@ -502,6 +502,138 @@ button.tagsUp:after{inset:-9px 0}
  .hand .card b{font-size:13px}.position b{font-size:10.5px}
 }
 [data-phase=plan] .compact .hand .desc,[data-phase=plan] .compact .hand .need,[data-phase=plan] .compact .hand .extraEffect{font-size:min(11px,2.97vw)}
+
+[data-phase=map] main{--pad:clamp(10px,3.2vw,17px);--free:calc(100dvh - var(--top) - var(--safe));min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:calc(var(--safe) + 80px);gap:6px}
+[data-phase=map] .hud{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;padding:9px 15px 12px;background:linear-gradient(100deg,#202e5b,#2c366f);color:white;border-radius:16px}
+.traveler{display:flex;align-items:center;justify-content:space-between;line-height:1.3;gap:8px}.traveler span{font-size:12px;color:#cedbff}.traveler strong{font:700 16px var(--number);color:white}
+.hud .life{grid-area:2/1;height:6px;background:#50608b}.hud .life i{background:#6eeac4}
+.inventory{display:flex;flex-direction:column;align-items:center;grid-area:1/2/3/3;gap:2px;font-size:11px}
+.inventory .diamonds{gap:3px;padding-left:2px}.inventory .diamonds i{background:#59679a;width:9px;height:9px}.inventory .diamonds .full{background:#ffe398}
+.inventory button{padding:0;color:white;min-height:20px}.inventory .glyph{color:#fed989}
+.wayhead{font-size:12px;color:#545e7c;min-height:32px;padding:0 4px}.wayhead b{font-size:14px;color:var(--ink)}.wayhead .link{min-height:32px;padding-inline:0}
+.seamap{position:relative;container-type:inline-size;isolation:isolate;align-self:center;width:clamp(min(292px,100%),calc(var(--free) - 352px),100%);aspect-ratio:360/364;flex:none;overflow:hidden;border-radius:21px;box-shadow:0 2px 5px #22458221;background:#57bdcb}
+.seamap>.bay{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bridge{transform-origin:180px 178px}
+.seamap .isle{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;width:25%;height:22%;border:0;border-radius:19px;transform:translate(-50%,-50%);background:none;padding:0;overflow:visible;z-index:2}
+.seamap .isle:active:enabled{transform:translate(-50%,-50%) scale(.96)}
+.isle .pic{width:54%;position:absolute;top:13%;mix-blend-mode:multiply;filter:contrast(1.14)}
+.isle .place{position:absolute;display:flex;align-items:center;justify-content:center;gap:2px;top:72%;background:#f8fcff;padding:4px 8px;color:#394561;border-radius:18px;font-size:clamp(11px,3.5cqw,15px);line-height:1.25;box-shadow:0 2px 4px #14324835;white-space:nowrap;font-weight:700}
+.isle .place .glyph{width:14px;height:14px;stroke-width:3}
+.isle.can .place{background:#5141c3;color:white;box-shadow:0 0 0 1.6px white,0 2px 6px #18145544}
+.isle.can:before,.isle.here:before,.isle.pointed:before,.isle.lionhere:before{position:absolute;content:'';width:61%;aspect-ratio:1;top:7%;border-radius:50%;box-shadow:0 0 0 3px #5450cc,0 0 0 4.5px #fff;background:#f8fbff}
+.isle.here .place,.isle.here em{background:#123965;color:white}
+.isle.here:before{background:#e9feff;box-shadow:0 0 0 3px #184379,0 0 0 5px #fff}
+.isle.lionhere:before{background:#ffebe5;box-shadow:0 0 0 3px #ce384f,0 0 0 4.5px #fff}
+.isle.lionhere .place{color:#87233a;background:#fff2ea}
+.isle em{position:absolute;top:-13%;font:700 clamp(10px,2.85cqw,13px) var(--min);border-radius:6px;padding:2px 6px;box-shadow:0 1px 3px #20346626;white-space:nowrap}
+.isle.lionhere em{background:#c53545;color:white}
+.isle .walker,.isle .prowler{width:61%;top:7.5%}
+.isle.spent:not(.here,.lionhere) .pic{opacity:.56;filter:grayscale(.8)}
+.isle.pointed:before{background:#ffefbd;box-shadow:0 0 0 3px #eba529,0 0 0 5px white}
+.isle.pointed .place{background:#ffe090;color:#3d2948;box-shadow:0 0 0 2px #fff}
+.dialTap{position:absolute;top:40%;left:40%;height:18%;width:20%;background:none;border:0;border-radius:50%;z-index:3}
+.sailing{display:flex;align-items:center;justify-content:space-around;font-size:12px;font-weight:650;color:#374879;gap:4px;min-height:30px}
+.sailing>div{display:flex;align-items:center;gap:5px}.sailing .prow{color:#b93148}.sailing .glyph{width:15px;height:15px}.sailing .prow .glyph{background:#d74453;color:white;border-radius:50%;stroke-width:3}
+.destination{border-radius:16px;background:white;box-shadow:var(--shadow);border:1px solid #d8dff0;padding:9px 11px;display:flex;align-items:center;gap:14px;min-height:78px}
+.destination .pic{width:48px}.destination .there{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.2}
+.destination b{font-size:16px}.destination p{font-size:12px;color:#434f6c;margin:4px 0 0;line-height:1.4}
+.there small{font-size:11px;color:#5144b3;border-radius:8px;background:#eeecff;padding:4px 7px;font-weight:600}
+.destination.warning{background:#fff5ef;border-color:#f6bdad}.destination.warning .there b{color:#b02c43}
+.goTip,.trailEnd{color:#556383;font-size:12px;line-height:1.4;text-align:center;min-height:18px}
+.expedition{gap:10px}.expedition button{min-height:48px;font-size:16px}.expedition .waitHere{flex:0 0 27%;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:650}
+.expedition .dangerWalk{background:#bc3049}.expedition .primary{flex:1}
+.ledger>div{display:grid;grid-template-columns:14% 44% 42%;padding-block:7px;border-bottom:1px solid var(--line);font-size:12px}
+.ledger>div:first-child{color:var(--scar)}.walkSummary{text-align:center;color:var(--dim)}
+@media(max-height:760px){
+ [data-phase=map] main{gap:4px;padding-bottom:calc(71px + var(--safe))}
+ [data-phase=map] .hud{padding:7px 12px 8px}
+ [data-phase=map] header{height:41px}.seamap{width:clamp(min(283px,100%),calc(var(--free) - 327px),100%)}
+ .destination{min-height:66px;padding:6px 11px;gap:10px}.destination .pic{width:43px}.goTip{font-size:11px}
+ .expedition button{min-height:44px}.wayhead,.wayhead .link{min-height:28px}
+ [data-phase=map] #bar{padding-block:7px calc(8px + var(--safe))}
+ .sailing{min-height:25px}
+}
+@media(max-height:670px),(max-width:360px){
+ [data-phase=map] main{padding-bottom:calc(63px + var(--safe));gap:3px}
+ [data-phase=map] .hud{padding:5px 10px;gap:0 9px}.traveler{font-size:12px}
+ .wayhead,.wayhead .link{min-height:26px;font-size:11px}
+ .seamap{width:clamp(min(265px,100%),calc(var(--free) - 292px),100%)}
+ .expedition button{min-height:41px}.destination .pic{width:38px}.sailing{min-height:22px;font-size:11px}
+ .sailing>div{gap:3px}.there small{font-size:10px}.destination b{font-size:14px}.destination p{font-size:11px;margin:3px 0 0}
+ .destination{min-height:59px;padding:6px 9px}.goTip{font-size:10.5px;min-height:15px}
+ .expedition .primary{font-size:14px}
+}
+@media(max-height:600px){[data-phase=map] main{gap:2px}[data-phase=map] header{height:35px}.inventory .link{min-height:17px}.wayhead,.wayhead .link{min-height:22px}.destination{min-height:51px}}
+
+.isle:not(.can,.here,.pointed,.lionhere):before{position:absolute;content:"";width:61%;aspect-ratio:1;top:7%;border-radius:50%;box-shadow:0 0 0 1.5px #b3c6de,0 0 0 3px #fff;background:#f3f7fc}.isle .pic{border-radius:50%}.isle .walker,.isle .prowler{border-radius:44%}
+.miniTime .sealedHit{color:var(--jade);text-decoration:none}.sealNote{margin-top:12px}.isle.can.lionhere:before{box-shadow:0 0 0 3px #ce384f,0 0 0 5px #fff,0 0 0 8px #5445cd}.isle.can.lionhere:not(.pointed) .place{background:#5445cd;color:white}
+
+/* Expedition selection */
+.scores{height:34px;min-height:34px;display:inline-flex;align-items:center;border:1px solid #ffffff48;border-radius:20px;color:#fff;background:#26306999;gap:6px;padding:4px 11px;font-size:13px;font-weight:700}
+.scores .glyph,.archiveTop>.glyph{color:#ffe29c}
+[data-phase=home] .cover{height:calc(31dvh + var(--top)*.42);min-height:calc(170px + var(--top))}
+[data-phase=home] .cover:before{background-position:50% 68%;background-size:cover}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(#090f45b8,#15156535 43%,#15156500 68%);z-index:-1}
+.cover h1{margin-top:2px}.titlemark{max-width:390px;width:85%}.kana{margin-top:1px}
+.choose{padding-top:clamp(8px,1.4dvh,17px)}
+.choose .label{margin:0 0 5px;min-height:25px}.choose .label>b{font-size:16px}.choose .label .sm{min-height:30px}
+.profile{margin:8px 0 7px}.kit .fig{max-width:9.7dvh}
+.lengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:1px 0 9px}
+.length{display:flex;flex-direction:column;text-align:left;justify-content:center;position:relative;isolation:isolate;overflow:hidden;gap:3px;padding:6px 10px;height:clamp(59px,8.8dvh,86px);background:#202c5b;color:white;font-weight:650;box-shadow:0 2px 5px #132e6412;border:0;border-radius:14px}
+.length .land,.length:before{position:absolute;inset:0;z-index:-2;opacity:.87}
+.length:before{content:'';background:linear-gradient(90deg,#071641e6 1%,#111d45a1 43%,#131f4111);z-index:-1;opacity:1}
+.length strong{font:750 24px/1 var(--number)}
+.length em{font:700 12px var(--min);margin-left:2px}.length>span{font-size:12px;text-shadow:0 1px 3px #12132e}
+.length.active{box-shadow:0 0 0 2px #fff,0 0 0 4px #564adc}
+.length .tick,.length>.glyph{position:absolute;right:6px;top:6px;color:#fff;border-radius:50%;width:19px;height:19px;stroke-width:3;padding:2px;background:var(--scar);box-shadow:0 0 0 1px white}
+.length>.glyph:not(.tick){color:#ffdb74;top:auto;bottom:6px;background:#4b351ee6;box-shadow:none;stroke-width:2.2}
+.level button{min-height:clamp(45px,6.45dvh,58px)}
+.level .locked span{display:flex;gap:3px;align-items:center}.locked .glyph{width:12px;height:12px}
+.level .locked{color:#656f89}.level .on:last-child{background:#362c65;color:#ffdf9d}.level .on:last-child strong{color:#fff}
+@media(max-height:750px),(max-width:355px){
+ .choose{padding-top:6px}.choose .label{margin-bottom:4px}.choose .label .sm{min-height:26px}.choose .label>b{font-size:15px}
+ .kit{padding-block:4px 6px}.kit strong{margin-top:2px}.profile{margin:6px 0}
+ .lengths{gap:8px;margin:0 1px 7px}.length{padding-inline:8px}.length strong{font-size:21px}
+ .length>span{font-size:11px}.level button strong{font-size:14px}.level button span{font-size:10px}
+ .scores{min-height:31px;height:31px;gap:3px;font-size:11px;padding:4px 8px}
+ .mainNav .sm{padding-inline:5px}
+}
+@media(max-height:655px){
+ [data-phase=home] .cover{min-height:calc(143px + var(--top));height:27dvh}.mainNav{height:36px}
+ .cover h1{margin-top:0}.titlemark{width:76%}.kana{font-size:11px}
+ .kit .fig{max-width:8dvh}.profile,.profile b{font-size:11px}.profile{margin:4px 0}
+ .choose .label{min-height:21px;margin:0 0 4px}.choose .label>b{font-size:14px}.choose .label .sm{min-height:24px;padding-block:2px;font-size:11px}
+ .length{height:48px;gap:1px}.lengths{margin-bottom:6px}.length strong{font-size:17px}.level button{min-height:38px}.level button strong{font-size:13px}
+ [data-phase=home]{--foot:calc(57px + var(--safe))}[data-phase=home] #bar{padding-block:6px calc(7px + var(--safe))}[data-phase=home] #bar .primary{min-height:44px}
+}
+@media(min-width:470px){[data-phase=home] .cover:before{background-position:center 62%}}
+/* Records and post-floor screen */
+.archiveTop{display:flex;align-items:center;justify-content:space-around;text-align:center;border-radius:15px;padding:12px 5px;background:linear-gradient(115deg,#162252,#403b87);color:#fff;gap:2px}
+.archiveTop>.glyph{width:28px;height:28px}.archiveTop strong{font:700 23px var(--number)}.archiveTop strong small{font-size:13px;color:#e0dfff}
+.archiveTop span{display:block;color:#e7ebff;font-size:11px}.shelves{margin:13px 0}
+.shelves button{font-size:14px;min-height:36px}.recordGrid{display:grid;grid-template-columns:1.45fr repeat(4,1fr);gap:6px;align-items:center;text-align:center}
+.recordGrid>.glyph,.recordGrid .pic{margin:auto}.recordGrid span,.recordGrid small{font-size:11px;color:var(--dim);white-space:nowrap}
+.recordGrid div small{font-size:10px;font-weight:650;color:var(--ink);display:block;letter-spacing:-.3px}
+.recordGrid .pic{width:36px}.recordGrid button{display:flex;align-items:center;justify-content:center;font-size:12px;min-height:46px;padding:2px;color:#75809e}
+.recordGrid button.sel{box-shadow:inset 0 0 0 2px var(--scar);background:#f0efff;color:#4846bb}.recordGrid button.won{background:linear-gradient(#fff5cb,#ffe9b6);color:#98510b}
+.recordGrid button.won .glyph{width:22px;height:22px}
+.scoreInfo{padding:12px;margin:12px 0 6px;text-align:center;background:#eef0ff;border-radius:14px;color:#353c79;font-size:13px}
+.scoreInfo p{margin:4px 0 0;font-size:12px}.bestset{display:flex;justify-content:space-around;align-items:center;font-size:11px;margin-top:9px}.bestset b{display:block;font-size:16px}
+.difficulties>div,.award,.nextFloor{display:flex;align-items:center;gap:12px;background:#f4f6fb;border:1px solid #e1e6f3;padding:10px 12px;border-radius:14px;margin:7px 0;line-height:1.45}
+.difficulties .focusRow{background:#edecff;border:1px solid var(--scar)}.difficulties>div>b{min-width:68px;font-size:15px}.difficulties>div>b small{display:block}
+.difficulties>div p{font-size:12px;margin:0}
+.award i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:#dde2f0;color:#79869a}
+.award.earned{background:#fff9e7;border-color:#efdcab}.award.earned i{background:linear-gradient(#ffdf92,#f8ca64);color:#66350d;box-shadow:inset 0 0 0 2px #fff7df,0 0 0 1px #dfb453}
+.award b{font-size:14px}.award small,.nextFloor small{font-size:11px;display:block}.award>.glyph{margin-left:auto;color:var(--jade);stroke-width:3}
+.sealNote,.nextFloor{margin:12px 0}.nextFloor{background:#efedff;border-color:#dfdbff}.nextFloor .pic{width:46px}.nextFloor strong{margin-left:auto;color:var(--jade);font-size:13px}.nextStage,.walkSummary{text-align:center;font-size:13px}
+.option .glyph{display:inline-block;vertical-align:middle}.option{font-size:14px}
+.afterglow.zone4 i{filter:hue-rotate(-22deg) saturate(1.6)}.afterglow.zone5 i{filter:hue-rotate(-48deg)}.afterglow.zone6 i{filter:hue-rotate(-34deg) saturate(1.4)}.afterglow.zone7 i{filter:hue-rotate(36deg) brightness(.77)}
+.deepFace{filter:hue-rotate(-50deg) saturate(1.7) contrast(1.13)}
+.isle .deepFace{filter:hue-rotate(-50deg) saturate(1.8) contrast(1.1)}
+@media(max-width:345px){.recordGrid{gap:4px}.archiveTop span{font-size:10px}.archiveTop>.glyph{width:20px}.logo small{padding:5px}.logo b{font-size:12px}.recordGrid div small{font-size:9px}.destination .there{gap:4px}.destination .there b{font-size:13px}}
+
+.passive{background:linear-gradient(100deg,#fff8d9,#fff4ec);color:#543710;border:1px solid #f2deb4;font-size:12px;font-weight:500;line-height:1.6;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin:8px 0}
+.passive .glyph{width:24px;height:24px;color:#a76513}.passive small{display:block;color:#82571b;font-weight:650;font-size:11px}.passive b{font-size:13px}
 </style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CHRONOLITH"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
 <body><main id="game"></main><footer id="bar"></footer><aside id="sheet" role="dialog" aria-modal="true" hidden><section id="panel"></section></aside><div id="toast" role="status" hidden></div>
 <script>
@@ -576,11 +708,11 @@ const styles=[
  ['灰の舞手','炎を残して一気に燃やす','spark cinder fire eruption ritual guard guard thorns slash delay',2]
 ];
 const trinkets={
- aegis:['星の護符','戦闘開始時に盾＋6'],lens:['太陽のレンズ','戦闘開始時に光＋5'],heart:['命の砂時計','勝利時にHPを4回復'],vessel:['生命の器','最大HPと現在HP＋10'],
+ aegis:['星の護符','戦闘開始時に盾＋6'],lens:['太陽のレンズ','戦闘開始時に光＋5'],heart:['命の砂時計','入手時と勝利時にHPを4回復'],vessel:['生命の器','最大HPと現在HP＋10'],
  glass:['鏡のかけら','各ラウンド反撃＋2'],star:['暁の歯車','最初のラウンドはAP＋1'],flint:['燻る火打石','戦闘開始時に炎＋4'],key:['月の鍵','戦闘開始時に共鳴＋2'],
  feather:['風切羽','毎ラウンド最初の攻撃＋3'],scale:['水晶の天秤','連鎖ボーナス＋2'],moon:['青い満月','戦闘の開始時にHPを3回復'],ember:['紅玉の環','炎の減少を毎ラウンド1に抑える']
 };
-const floors=['砂の回廊','天球の迷宮','灰の聖堂','暦王の聖域'];
+const floors=['砂の回廊','天球の迷宮','灰の聖堂','暦王の聖域','残照の城塞','逆光の星海','紅蓮の水路','夜明けの門'];
 // attack value, protection (-), high impact (!) or healing (h)
 const foes=[
  ['砂門の番人',36,'砂塵','ラウンド開始時に盾3。半分以下で最後の攻撃＋4。','2a6 5a8/1s4 3a7 6a10','2a7 4a6 6a8/1a6 3s5 5a12'],
@@ -597,6 +729,12 @@ const foes=[
  ['獄炎の蠍',30,'連撃','終盤に攻撃を重ねる。','2a5 5a8 6a9/3a9 4a5 6a7'],
  ['虚空の主',36,'歪曲','偶数ラウンドに攻撃順を反転。','2a5 4s4 6a14/2a6 4a6 6a9']
 ];
+foes.push(
+ ['残照の騎士',91,'残り火','攻撃でHPを削るたびに盾を4獲得。','2a10 4a8 6a12/1a8 3s7 5a15','1a9 4a12 5a13/2s8 3a14 6a19'],
+ ['逆光の星詠み',100,'逆行','偶数ラウンドは行動順が反転。第二形態ではさらに攻撃が1枠早まる。','1s7 3a12 5a18/1a13 3a11 6a9','2a11 4a13 6a17/1a16 4s8 5a12'],
+ ['紅蓮の審判者',108,'吸命','攻撃がHPに届くたびに自身のHPを5回復。','1a9 3a11 6a16/1s8 2a14 4a16','1a8 2a9 4a12 6a15/1a13 3s9 4a14 6a14'],
+ ['永夜の暦王',127,'終鐘','3ラウンドごとに全攻撃が＋5。第二形態では毎ラウンド盾＋6。','1a9 3a10 6a15/2s8 4a14 5a13/1a7 3a9 6a11','1a9 2a8 4a11 6a15/1s7 2a10 3a11 5a16/1a8 3a9 4a9 6a12']
+);
 const rooms={
  guard:['守護者の間','戦闘でカードを磨く',0],elite:['封印の間','強敵を倒し遺物を獲得',3],treasure:['宝物庫','強化済みカード入手',11],workshop:['工房','強化の付け替え・複製',6],rest:['休息所','HPを14回復',10],shrine:['時間の神殿','再訪問・時間カードへ改変',12],event:['未知の部屋','選択で変わるイベント',14],tower:['観測所','共鳴を満たす・遺物を探す',8]
 };
@@ -742,14 +880,13 @@ function joinable(s,add,kind='card'){
  return available(kind==='card'?[...s.deck,add]:s.deck,kind==='card'?s.relics:[...s.relics,add]).filter(r=>kind==='card'?r.card.includes(add):r.relic.includes(add))
 }
 
-const levels=['旅人','探索者','英雄'],has=(s,id)=>s.relics.includes(id),one=a=>a[Math.floor(Math.random()*a.length)];
+const levels=['旅人','探索者','英雄','極限'],has=(s,id)=>s.relics.includes(id),one=a=>a[Math.floor(Math.random()*a.length)];
 const make=(id,up=0)=>({id,up}), bonus=(c)=>cards[c.id].n+cards[c.id].up*c.up, nameOf=c=>cards[c.id].name+(c.up?'＋':c.mod?'◇':'');
 function create(hero,level){
- let max=[62,54,48][level];
+ let max=startHP[level];
  return {hero,level,max,hp:max,deck:styles[hero][2].split(' ').map(id=>make(id)),floor:0,relics:[],meter:0,route:[],rounds:0,chains:0,wins:0,bursts:0,best:0,damage:0,visits:0,shifts:0,breaks:0};
 }
-function maxEnemy(s,e){return Math.round((foes[e][1]+(e<4?0:s.floor*(e<8?4:6)))*[.97,1.21,1.41][s.level])}
-function attackPower(s,v){return Math.max(1,v+[-2,1,3][s.level]+(s.e>=4?s.floor:0))}
+
 function heal(s,n){const old=s.hp;s.hp=Math.min(s.max,s.hp+n);return s.hp-old}
 function gain(s,n){s.meter=Math.min(5,s.meter+n)}
 function readIntent(s,pat){
@@ -758,11 +895,11 @@ function readIntent(s,pat){
   if(a==='a'){
    v=attackPower(s,v)+Math.max(0,s.round-5)*2;
    if(s.e===0&&s.rage&&id===pat.length-1)v+=4;
-   if(s.e===7)v+=s.round-1;
+   if(s.e===7)v+=s.round-1;if(s.e===16&&s.round%3===0)v+=5;
    if(s.e===8&&s.ehp*2<=s.emax)v+=3;
   }
   if(s.e===1&&s.rage)t=Math.max(1,t-1);
-  if(s.e===12&&s.round%2===0)t=7-t;
+  if((s.e===12||s.e===14)&&s.round%2===0)t=7-t;if(s.e===14&&s.rage)t=Math.max(1,t-1);
   return {id,t,a,v};
  }).sort((a,b)=>a.t-b.t);
 }
@@ -771,46 +908,16 @@ function opening(s,enemy){
  const copy={...s,e:enemy,round:1,rage:false};
  return readIntent(copy,foes[enemy][4].split('/')[0].split(' '))
 }
-function orderOf(s){
- const attacks=opening(s,s.floor).filter(x=>x.a==='a');
- const sequence=[...attacks,{calm:true}];
- return (s.pulseOrder||[0,1,2]).map(i=>sequence[i])
-}
-function chance(s){
- if(s.visits<1||s.visits>3)return null;
- const step=orderOf(s)[3-s.visits];
- return step.calm||!s.sealed?step:null
-}
-function addShadow(s,intent){
- const x=s.shadow;
- if(!x)return intent;
- return [...intent,{...x,id:99,big:true,shadow:true}].sort((a,b)=>a.t-b.t)
-}
+
 function applyRoute(s){
- if(s.e===s.floor&&s.round===1&&s.sealed)s.intent=s.intent.filter(a=>a.id!==s.sealed.id);
- if(s.e>=4&&s.shadow)s.intent=addShadow(s,s.intent);
- if(s.e>=4&&s.firstMove&&s.round===1)s.ap++;
+ if(isBoss(s.e)&&s.round===1){
+  if(s.sealed)s.intent=s.intent.filter(a=>a.id!==s.sealed.id);
+  s.es+=armor(s.walk.t,s)
+ }
 }
 function echoPrize(s){return s.origin==='shadowElite'||s.origin==='shadowGuard'}
 function canReforge(s){return s.origin==='workshop'||echoPrize(s)}
 function fullRange(s){return s.origin==='workshop'||s.origin==='shadowElite'}
-function nextLoot(s){return s.e>=8?'遺物を選ぶ':'デッキを編集する'}
-function regularLoot(){
- if(S.e<4)return reward('boss');
- if(S.e>=8)return getRelic();
- reward('guard')
-}
-function startEncounter(i,challenge=false){
- if(S.phase!=='map'||S.visits<=0)return false;
- const room=S.rooms[i],now=chance(S);
- if(!room||room.used||room.enemy==null)return false;
- if(challenge&&(!now||now.calm))return false;
- return true
-}
-function oneHit(a){return 'STEP '+a.t+'　攻撃 '+a.v}
-function sealText(s){return '門番の初回　STEP '+s.sealed.t+' の攻撃を封印'}
-function prizeText(type){return type==='elite'?'遺物＋強化（全8種）':'デッキ調整＋強化（3択）'}
-
 
 function begin(s,e,shadow=null,firstMove=false){
  s.shadow=shadow;s.firstMove=firstMove;
@@ -826,15 +933,15 @@ function round(s){
  s.guard+=s.reserve||0;s.light+=s.glow||0;s.thorn+=s.barbs||0;heal(s,s.regen||0);
  s.glow=s.reserve=s.barbs=s.regen=0;
  while(s.hand.length<5){if(!s.draw.length){s.draw=shuffle(s.discard);s.discard=[]}if(!s.draw.length)break;s.hand.push(s.draw.pop())}
- if(s.e<4&&!s.rage&&s.ehp*2<=s.emax){s.rage=true;s.log.unshift('門番が第二形態に移行')}
- if(s.e===0)s.es+=3;if(s.e===6)s.es+=4;if(s.e===3&&s.rage)s.es+=5;
+ if(isBoss(s.e)&&!s.rage&&s.ehp*2<=s.emax){s.rage=true;s.log.unshift('門番が第二形態に移行')}
+ if(s.e===0)s.es+=3;if(s.e===6)s.es+=4;if(s.e===3&&s.rage)s.es+=5;if(s.e===16&&s.rage)s.es+=6;
  let patterns=foes[s.e][s.rage?5:4].split('/'),pat=patterns[(s.round-1)%patterns.length].split(' ');
  s.intent=readIntent(s,pat);
  applyRoute(s);
  if(s.e===2&&s.rage){let n=Math.min(s.fire,4);s.intent.find(a=>a.a==='a').v+=n;s.fire-=n}
  if(s.rage){
   const big=s.intent.filter(a=>a.a==='a').sort((a,b)=>b.v-a.v)[0];
-  big.big=true;big.v+=[2,4,5][s.level];
+  big.big=true;big.v+=[2,4,5,6][s.level];
  }
 }
 function cost(s,p=s.plan){return p.reduce((v,x)=>v+(x==null?0:cards[s.hand[x].id].ap),0)}
@@ -860,6 +967,7 @@ function run(base,plan=base.plan,burst=base.burst,mode=1,known=null){
  for(let t=1;t<=6&&s.hp>0&&s.ehp>0;t++){
   let x=plan[t-1],before=frames.length;
   if(x!=null){
+   const earlyFire=s.fire,earlyShifts=s.shifts,earlyThorn=s.thorn;let spentLight=false,gaveFire=false;
    const c=s.hand[x],id=c.id,d=cards[id],linked=link(s,t-1)>=0;
    let n=bonus(c),text=[],style='shield',amount=0;
    const gap=linked&&link(s,t-1)===t-3;
@@ -875,9 +983,9 @@ function run(base,plan=base.plan,burst=base.burst,mode=1,known=null){
     const target=linked&&future.find(a=>a.big&&a.t===t);
     if(target){target.off=target.cut=target.broken=true;s.breaks++;text.push('迎撃成功');v+=5}
     if(buff.magnify&&s.light>0){s.light+=3;buff.magnify=false}
-    v+=s.light*(id==='nova'?2:1)+(s.burst?4:0)+(first&&has(s,'feather')?3:0);s.light=saveLight?s.light:savePower;first=false;amount=hurt(v,id==='pierce'||ignoreShield||buff.through);prev=amount;text.push('攻撃 '+amount);style=target?'intercept':'strike'}
+    spentLight=s.light>0;v+=s.light*(id==='nova'?2:1)+(s.burst?4:0)+(first&&has(s,'feather')?3:0);s.light=saveLight?s.light:savePower;first=false;amount=hurt(v,id==='pierce'||ignoreShield||buff.through);prev=amount;text.push('攻撃 '+amount);style=target?'intercept':'strike'}
    function block(v){s.guard+=v;text.push('盾＋'+v)}
-   function burn(v){s.fire+=v;text.push('炎＋'+v)}
+   function burn(v){if(v>0)gaveFire=true;s.fire+=v;text.push('炎＋'+v)}
    function reflect(v){s.thorn+=v;text.push('反撃＋'+v)}
    function power(v){s.light+=v;text.push('光＋'+v);style='light'}
    function life(v){let z=heal(s,v);if(z)text.push('HP＋'+z)}
@@ -1060,6 +1168,14 @@ function run(base,plan=base.plan,burst=base.burst,mode=1,known=null){
      case 'haste':if(t>=5){s.apNext++;text.push('次回AP＋1')}break
     }
    }
+   if(s.floor>=4&&!buff.deep){
+    const effect=[spentLight,s.thorn>earlyThorn,s.shifts>earlyShifts,gaveFire||s.fire>earlyFire][s.hero];
+    if(effect){
+     buff.deep=true;const v=[6,2,3,7][s.hero];
+     if(s.hero===1)s.light+=v;else s.guard+=v;
+     text.push(traits[s.hero][0]+(s.hero===1?'　光＋':'　盾＋')+v)
+    }
+   }
    emit(t,'hero',nameOf(c),text.join(' · '),style,amount,linked?seq+1:0);
    if(mode){
     const frame=frames[frames.length-1];frame.cardId=id;frame.tempo=linked?(gap?'gap':'near'):'';
@@ -1076,9 +1192,9 @@ function run(base,plan=base.plan,burst=base.burst,mode=1,known=null){
     if(b&&buff.fort)s.guard+=2;
     s.hp=Math.max(0,s.hp-loss);
     if(b&&buff.mend&&s.hp>0)heal(s,1);
-    const refill=loss&&s.e===10?Math.min(3,s.emax-s.ehp):0;s.ehp+=refill;
+    if(loss&&s.e===13)s.es+=4;const refill=loss&&(s.e===10||s.e===15)?Math.min(s.e===15?5:3,s.emax-s.ehp):0;s.ehp+=refill;
     if(!loss){gain(s,1);deflected++}
-    emit(t,'enemy',loss?(a.shadow?'門番の影':a.big?'門番の大技':'敵の攻撃'):'完全防御',loss?'HP −'+loss+(b?'　盾で'+b+'軽減':'')+(refill?'　敵HP＋'+refill:''):'被害なし　共鳴＋1',loss?'hurt':'parry',loss);
+    emit(t,'enemy',loss?(a.shadow?'門番の影':a.big?'門番の大技':'敵の攻撃'):'完全防御',loss?'HP −'+loss+(b?'　盾で'+b+'軽減':'')+(s.e===13?'　敵盾＋4':'')+(refill?'　敵HP＋'+refill:''):'被害なし　共鳴＋1',loss?'hurt':'parry',loss);
     if(b&&s.thorn&&s.hp>0){let v=hurt(s.thorn,buff.glass);const twice=buff.double&&s.ehp>0;
     if(twice)v+=hurt(s.thorn,buff.glass);buff.double=false;emit(t,'hero',twice?'二重反撃':'盾の反撃','攻撃 '+v,'strike',v)}
    }else if(a.a==='s'){
@@ -1092,55 +1208,394 @@ function run(base,plan=base.plan,burst=base.burst,mode=1,known=null){
  return {s,frames,tally,roundDamage,chainMax,deflected,fired}
 }
 
-const STORE='chronolith-015', prefKey=STORE+'-prefs',copy=a=>JSON.parse(JSON.stringify(a));
+const STORE='chronolith-016', prefKey=STORE+'-prefs',copy=a=>JSON.parse(JSON.stringify(a));
 function load(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 let stored=true;
 function store(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{stored=false}}
-let S=load(STORE)||load('chronolith-014')||load('chronolith-013')||load('chronolith-012')||load('chronolith-011')||load('chronolith-010')||load('chronolith-09')||load('chronolith-08')||{phase:'home'},prefs={speed:1,sound:true,fxVolume:72,bgmVolume:32,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,hero:0,level:1,...(load(prefKey)||load('chronolith-014-prefs')||load('chronolith-013-prefs')||load('chronolith-012-prefs')||load('chronolith-011-prefs')||load('chronolith-010-prefs')||load('chronolith-09-prefs')||load('chronolith-08-prefs'))};
+let S=load(STORE)||{phase:'home'},prefs={speed:1,sound:true,fxVolume:72,bgmVolume:32,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,hero:0,level:1,depth:4,...(load(prefKey))};
 if(prefs.music===undefined)prefs.music=prefs.sound;
-let seen=new Set([...(load(STORE+'-discovered')||load('chronolith-014-discovered')||load('chronolith-013-discovered')||load('chronolith-012-discovered')||load('chronolith-011-discovered')||load('chronolith-010-discovered')||load('chronolith-09-discovered')||[]),...(S.discovered||[])].filter(i=>Number.isInteger(i)&&!!bonds[i]));
+let seen=new Set([...(load(STORE+'-discovered')||[]),...(load('chronolith-tide-test-1-discovered')||[]),...(load('chronolith-015-discovered')||[]),...(S.discovered||[])].filter(i=>Number.isInteger(i)&&!!bonds[i]));
 function forecast(s,plan=s.plan){return run(s,plan,s.burst,1,seen)}
 if(!load(STORE)){store(STORE,S);store(STORE+'-discovered',[...seen]);store(prefKey,prefs)}
 let sel=null,moving=null,task='',pick=null,current=null,playing=false,paused=false,factor=1,flash='',fast=false,preview=null;
 function resetUI(){tagFilter='all';sel=null;moving=null;task='';pick=null;current=null;flash='';paused=false;preview=null}
 function commit(top=true){store(STORE,S);draw();if(top)window.scrollTo(0,0)}
 function change(phase,msg=''){resetUI();S.phase=phase;S.message=msg;commit()}
+const traits=[
+ ['光の障壁','光を使って攻撃すると盾＋6'],
+ ['鏡の輝き','反撃を付与すると光＋2'],
+ ['時の隙間','敵の行動を遅延させると盾＋3'],
+ ['炎の衣','敵に炎を付与すると盾＋7']
+];
+function traitNote(h=S.hero,upcoming=false){
+ const [name,effect]=traits[h];
+ return `<div class="passive">${ico(['target','guard','time','fire'][h])}<div><small>${upcoming?'第5層から':'深層の特性'}　各ラウンド1回</small><b>${name}</b>　${effect}</div></div>`
+}
+const lengths=[1,4,8],routeNames=['小さな旅','遺跡探索','深層探索'];
+const gates=[0,1,2,3,13,14,15,16];
+const gateId=(s=S)=>gates[s.floor],isBoss=e=>gates.includes(e);
+const startHP=[62,54,48,48],restHP=[16,10,6,0],turns=[8,6,5,4];
+const patrolName=['獅子','甲虫','亡霊','蠍','虚空'];
+const hunter=(s=S)=>s.walk.enemy;
+const hunterName=()=>patrolName[hunter()-8];
+const lastFloor=()=>S.floor+1===S.depth;
+const sealAttack=(s=S)=>opening(s,gateId(s)).filter(a=>a.a==='a').sort((a,b)=>b.v-a.v||b.t-a.t)[0];
+const armor=(t,s=S)=>Math.min(18,6*Math.floor(t/turns[s.level]));
+const gateShield=(t,s=S)=>armor(t,s)+(gateId(s)===0?3:0);
+function maxEnemy(s,e){
+ const raw=foes[e][1]+(isBoss(e)?0:s.floor*5);
+ return Math.round(raw*[.92,1.18,1.36,1.44][s.level])
+}
+function attackPower(s,v){return Math.max(1,v+[-2,1,3,4][s.level]+(isBoss(s.e)?0:Math.ceil(s.floor*.65)))}
+function makeMap(f,depth,level,prev){
+ const fixed=depth===1||(!f&&historyBook.first===false);
+ const places=fixed?[1,2,4,5]:shuffle([1,2,4,5]);
+ if(!fixed&&prev&&[1,2,4,5].every((i,n)=>prev.layout[i]===places[n]))[places[0],places[1]]=[places[1],places[0]];
+ const [a,b,c,d]=places;
+ return {layout:[0,a,b,3,c,d],origin:fixed?0:one([0,1,2]),spin:fixed?-1:one([-1,1]),hunterPos:fixed?2:one([1,2,4,5]),chase:fixed?-1:one([-1,1]),enemy:fixed?8:one([8,9,10,11,12].filter(e=>e!==prev?.enemy)),reverse:f>=4||level===3,
+ t:0,loc:0,hunted:false,spent:[],road:null,vis:1,offers:{},cross:0,wait:0,trail:[0],usedRoad:false}
+}
+const circle=(w=S.walk)=>w.layout;
+const adjacent=(i,j,w=S.walk)=>[1,5].includes(nextId(w.layout.indexOf(i)-w.layout.indexOf(j)));
+const bearing=(t,w=S.walk)=>w.origin+w.spin*(t-(w.reverse?2*Math.floor(t/3):0));
+function bridgeAt(t,w=S.walk){
+ const d=bearing(t,w);
+ return pair(w.layout[nextId(d)],w.layout[nextId(d+3)])
+}
+const lionAt=(t,w=S.walk)=>w.layout[nextId(w.hunterPos+w.chase*t)];
 function start(){
- S=create(prefs.hero,prefs.level);S.usedEvents=[];S.pool=[];S.endLog=[];S.fusion=0;openFloor()
+ if(prefs.level===3&&!unlocked())return difficultyInfo(3);
+ const fresh=create(prefs.hero,prefs.level);
+ S={...fresh,depth:prefs.depth,usedEvents:[],pool:[],endLog:[],fusion:0,journey:[],totalSteps:0,kills:0,paths:0};
+ openFloor()
 }
 function openFloor(){
- S.visits=3;S.path=[];S.rewind=false;S.fieldOffer=null;
- S.pulseOrder=S.floor===0?[0,1,2]:shuffle([0,1,2]);
- S.sealed=null;S.shadow=null;S.firstMove=false;
- S.rooms=shuffle(['rest','shrine','elite','guard',...shuffle(['workshop','event','treasure','tower']).slice(0,2)]).map((type,i)=>({type,used:false,times:0,enemy:type==='guard'?one([4,5,6,7]):type==='elite'?one([8,9,10,11,12]):null}));
- S.pickRoom=null;change('map')
+ remap();S.fieldOffer=null;S.sealed=S.shadow=null;S.firstMove=false;S.rewarded=false;
+ S.walk=makeMap(S.floor,S.depth,S.level,S.walk);
+ if(!historyBook.first){historyBook.first=true;saveBook()}
+ S.message='';S.bonus=0;S.gateHeal=0;
+ change('map',S.walk.reverse?'橋は3手ごとに逆回転します':'')
 }
-function backMap(msg=''){S.pickRoom=null;change('map',msg)}
+function descend(){
+ if(S.phase!=='pass'||lastFloor())return;
+ S.floor++;openFloor()
+}
+function gatePopup(){
+ const e=gateId(),enemy=foes[e],w=S.walk;
+ popup(enemy[0],`<div class="foePreview">${art(artEnemy(e))}<div><b>HP ${maxEnemy(S,e)}　開戦時の盾 ${gateShield(w.t)}</b><p>${enemy[2]}　${enemy[3]}</p></div></div><h3>最初のラウンド</h3>${timelineRow(opening(S,e),S.sealed)}<p>${w.hunted?'強敵を倒したので、最初のSTEP '+S.sealed.t+'は封印済みです。':w.t<=3?'奇襲に成功。共鳴が満タンで戦闘を開始します。':'強敵を倒すと最初のSTEP '+sealAttack().t+'の攻撃を封印できます。'}</p><p class="nextStage">${lastFloor()?'この門番に勝つと全'+S.depth+'層をクリアします。':'勝利で第'+(S.floor+2)+'層へ。'+(restHP[S.level]?'HPを最大'+restHP[S.level]+'回復します。':'階層突破時の回復はありません。')}</p>`+primary('gatefight','戦闘へ'))
+}
+function afterLion(){
+ S.walk.hunted=true;S.sealed=sealAttack();S.kills++
+}
+function winShadow(){
+ return `<div class="sealNote">${art(artEnemy(gateId()))}<div><b>${foes[gateId()][0]}の攻撃を弱体化</b><span>第1ラウンドのSTEP ${S.sealed.t}を封印</span></div></div>`
+}
+function finishBattle(won){
+ if(!won){finishRun(false);return}
+ S.wins++;
+ S.bonus=has(S,'heart')?heal(S,4):0;
+ S.endLog.push([S.e,S.round,S.hp]);
+ if(!isBoss(S.e)){afterLion();change('victory');return}
+ const w=S.walk;
+ S.journey.push({t:w.t,foe:S.e,patrol:w.enemy,hunted:w.hunted,road:w.usedRoad,vis:w.vis,trail:w.trail.slice(),hp:S.hp,round:S.round});
+ if(lastFloor()){finishRun(true);return}
+ S.gateHeal=heal(S,restHP[S.level]);change('pass')
+}
+const bookKey=STORE+'-journeys',historyBook=load(bookKey)||{first:false,bests:{},awards:[],completed:0,runs:0};
+const saveBook=()=>store(bookKey,historyBook);
+const keyFor=(depth,hero,level)=>[depth,hero,level].join('-');
+const recordFor=(d,h,l)=>historyBook.bests[keyFor(d,h,l)]||{};
+const unlocked=()=>!!historyBook.extreme;
+const badges=[
+ ['旅の始まり','いずれかの探索をクリア','done',s=>true],
+ ['暦王の先へ','4層または8層をクリア','time',s=>s.depth>=4],
+ ['夜明け','8層をクリア','discover',s=>s.depth===8],
+ ['四つの足跡','4人全員で4層以上をクリア','deck',s=>styles.every((_,h)=>[4,8].some(d=>levels.some((_,l)=>recordFor(d,h,l).wins)))],
+ ['影を追う者','4層以上で全階層の強敵を撃破してクリア','target',s=>s.depth>=4&&s.kills===s.depth],
+ ['風のように','4層以上で強敵と一度も戦わずクリア','fast',s=>s.depth>=4&&!s.kills],
+ ['最短航路','4層以上を平均3手以内でクリア','history',s=>s.depth>=4&&s.totalSteps<=s.depth*3],
+ ['橋の設計者','自分で造った道を3階層以上で使ってクリア','gear',s=>s.paths>=3],
+ ['小さな切り札','4層以上をデッキ8枚以下でクリア','deck',s=>s.depth>=4&&s.deck.length<=8],
+ ['共鳴の達人','4層以上で共鳴を5回以上解放してクリア','jewel',s=>s.depth>=4&&s.bursts>=5],
+ ['英雄の証','英雄で4層以上をクリア','guard',s=>s.depth>=4&&s.level===2],
+ ['最後の星','極限で8層をクリア','fire',s=>s.depth===8&&s.level===3]
+];
+function finishRun(win){
+ if(S.finished)return;
+ S.finished=true;
+ const b=historyBook,k=keyFor(S.depth,S.hero,S.level),r=b.bests[k]||{wins:0,attempts:0,reached:0};
+ b.bests[k]=r;r.attempts++;r.reached=Math.max(r.reached,S.floor+1);b.runs++;
+ S.newAwards=[];S.newBest=[];S.hasUnlock=false;
+ if(win){
+  b.completed++;r.wins++;
+  if(r.steps==null||S.totalSteps<r.steps){S.newBest.push('手数');r.steps=S.totalSteps}
+  if(r.rounds==null||S.rounds<r.rounds){S.newBest.push('ラウンド');r.rounds=S.rounds}
+  if(S.depth>=4&&S.level>=1&&!b.extreme){b.extreme=true;S.hasUnlock=true}
+  badges.forEach((a,i)=>{if(!b.awards.includes(i)&&a[3](S)){b.awards.push(i);S.newAwards.push(i)}})
+ }
+ saveBook();change(win?'win':'lose')
+}
+function walkResult(){
+ const w=S.walk,win=S.phase==='win',lost=S.phase==='lose',last=win||lost,pass=S.phase==='pass',foe=foes[S.e][0],ending=win?'全'+S.depth+'層を踏破':lost?'探索終了':pass?'第'+(S.floor+1)+'層を突破':foe+'を撃破';
+ const fall=win||pass;
+ const highlight=S.hasUnlock?'難易度「極限」を解放しました':win&&S.newBest.length?'自己ベスト　'+S.newBest.join('・'):'';
+ const reward=pass?`<div class="nextFloor">${art(artEnemy(gates[S.floor+1]))}<div><small>次は第${S.floor+2}層　${floors[S.floor+1]}</small><b>${foes[gates[S.floor+1]][0]}</b></div><strong>${S.gateHeal?'HP ＋'+S.gateHeal:'HP '+S.hp}</strong></div>`:!last?winShadow():`<p class="walkSummary">${styles[S.hero][0]}　／　${levels[S.level]}　／　全${S.depth}層<br>${lost?'第'+(S.floor+1)+'層で'+foe+'に敗れました。':highlight||'探索を完了しました。'}</p>`;
+ const stat=last?[[S.totalSteps,'総手数'],[S.rounds,'ラウンド'],[S.kills,'強敵撃破'],[S.bursts,'共鳴解放'],[S.best,'最大の一撃'],[S.relics.length,'遺物']]:[[w.t,'この層の手数'],[S.round,'ラウンド'],[S.totalSteps,'総手数']];
+ root.innerHTML=headerHTML()+`<div class="result ${lost?'dead':''}">${landscape(S.floor)}${fall?portrait(S.hero):art(artEnemy(S.e))}<div class="over">${win?'CLEAR':lost?'DEFEAT':pass?'FLOOR CLEAR':'VICTORY'}</div><h1>${ending}</h1></div>${mini()}${reward}${pass&&S.floor===3?traitNote(S.hero,true):''}
+ <div class="stats">${stat.map(([v,n])=>`<div><b>${v}</b>${n}</div>`).join('')}</div>
+ ${win&&S.newAwards.length?`<div class="laurels"><h3>獲得した勲章</h3>${S.newAwards.map(i=>awardTile(i,true)).join('')}</div>`:''}
+ ${last?btn('archive '+S.depth,ico('trophy')+' 探索記録','option'):''}
+ ${pass||last?btn('trail',ico('history')+' 通った道を見る','option'):''}`;
+ bar.innerHTML=last?primary('home','タイトルへ戻る'+arrow):pass?primary('advance','第'+(S.floor+2)+'層へ進む'+arrow):primary('claim','遺物を選ぶ'+arrow)
+}
+function travelLog(){
+ const entries=S.journey.slice();
+ if(entries.length<=S.floor)entries.push({...S.walk,foe:gateId()});
+ popup('通った道',entries.map((e,i)=>`<h3>第${i+1}層　${floors[i]}</h3><small>${e.t}手　${e.hunted?'強敵を撃破':'強敵の撃破なし'}</small><p>${e.trail.length>=36?'… › ':''}${e.trail.map(j=>j<0?'待機':shore[j]).join(' › ')}</p>`).join(''))
+}
+
+function difficultyInfo(i){
+ popup('難易度と回復',`<div class="difficulties">${levels.map((x,j)=>`<div class="${j===i?'focusRow':''}"><b>${x}　<small>HP ${startHP[j]}</small></b><p>門番の盾は${turns[j]}手ごとに＋6<br>${j===3?'階層間の回復なし。第1層から橋が逆回転します。':'次の層へ進むとき、HPを最大'+restHP[j]+'回復。'}</p></div>`).join('')}</div><p>難易度を上げるほど敵のHPと攻撃力が増します。門番の追加の盾は最大18です。</p><p>${unlocked()?'極限は解放済みです。':'「探索者」または「英雄」で4層か8層をクリアすると「極限」が解放されます。'}</p>`)
+}
+function awardTile(i,earned){
+ const [name,hint,id]=badges[i];
+ return `<div class="award ${earned?'earned':''}"><i>${ico(id)}</i><div><b>${name}</b><small>${hint}</small></div>${earned?ico('done'):''}</div>`
+}
+function archive(depth=0,h=-1,l=-1){
+ const b=historyBook;
+ const tabs=`<div class="opts shelves">${[1,4,8,0].map(d=>btn('archive '+d,d?d+'層':'勲章',depth===d?'on':'')).join('')}</div>`;
+ const head=`<div class="archiveTop">${ico('trophy')}<div><strong>${b.completed}</strong><span>クリア回数</span></div><div><strong>${Object.values(b.bests).filter(x=>x.wins).length}<small> / 48</small></strong><span>踏破した組み合わせ</span></div><div><strong>${b.awards.length}<small> / ${badges.length}</small></strong><span>勲章</span></div></div>`;
+ let body='';
+ if(depth){
+  if(h<0){h=S.phase==='home'?prefs.hero:S.hero;l=S.phase==='home'?prefs.level:S.level}
+  const current=recordFor(depth,h,l);
+  body=`<div class="recordGrid"><span>キャラ</span>${levels.map(v=>'<small>'+v+'</small>').join('')}
+   ${styles.map(([name],i)=>`<div>${portrait(i)}<small>${name}</small></div>${levels.map((v,j)=>{
+    const r=recordFor(depth,i,j);
+    return btn('archive '+depth+' '+i+' '+j,r.wins?ico('trophy'):(j===3&&!unlocked()?ico('lock'):r.attempts?r.reached+'層':'–'),(i===h&&j===l?'sel ':'')+(r.wins?'won':''),false,'aria-label="'+name+' '+v+(r.wins?' 踏破済み':'')+'"')
+   }).join('')}`).join('')}</div>
+   <div class="scoreInfo"><b>${styles[h][0]}　／　${levels[l]}　／　${depth}層</b>
+   ${current.wins?`<div class="bestset"><span>クリア<b>${current.wins}回</b></span><span>最少手数<b>${current.steps}手</b></span><span>最少ラウンド<b>${current.rounds}</b></span></div>`:`<p>${l===3&&!unlocked()?'探索者か英雄で4層以上をクリアすると解放されます。':current.attempts?'最高到達　第'+current.reached+'層':'まだ記録がありません。'}</p>`}</div>
+   <small>マスをタップして成績を確認できます。手数は移動と待機の合計です。</small>`;
+ }else body=`<div class="achievements">${badges.map((_,i)=>awardTile(i,b.awards.includes(i))).join('')}</div>`;
+ popup('探索記録',head+tabs+body)
+}
+function courseInfo(){
+ popup('探索の長さ',`<h3>1層　小さな旅</h3><p>地形と強敵が固定の短い探索です。初手の橋で門番に直行できます。</p><h3>4層　遺跡探索</h3><p>異なる門番を順に倒し、暦王の機構を目指します。施設の配置や巡回、回転橋の動きが階層ごとに変わります。</p><h3>8層　深層探索</h3><p>第5層からは新たな門番が登場し、橋は3手ごとに一度だけ逆向きに回ります。探索者ごとの特性も発動します。</p>${traitNote(prefs.hero,true)}<p>デッキ、遺物、残りHP、共鳴を次の層へ引き継ぎます。敗北すると今回の探索は終了します。発見録・勲章・自己ベストは次の探索にも残ります。</p>`)
+}
+function coursePicker(lv){
+ return `${label('探索の長さ',sm('coursehelp',ico('help')+'コース詳細'))}
+ <div class="lengths">${lengths.map((d,i)=>{
+ const r=recordFor(d,prefs.hero,lv);
+ return btn('depth '+d,`${landscape([0,1,3][i])}<strong>${d}<em>層</em></strong><span>${routeNames[i]}</span>${r.wins?ico('trophy'):''}${prefs.depth===d?ico('done','tick'):''}`,'length '+(d===prefs.depth?'active':''),false,`aria-pressed="${d===prefs.depth}"`)
+ }).join('')}</div>
+ ${label('難易度',sm('difficulty','初期HP '+startHP[lv]+'　門番の盾＋6 / '+turns[lv]+'手 '+ico('help')))}
+ <div class="opts level">${levels.map((x,i)=>btn('level '+i,`<strong>${x}</strong><span>${i===3&&!unlocked()?ico('lock')+'未解放':['やさしい','標準','難しい','最高難度'][i]}</span>`,i===lv?'on':i===3&&!unlocked()?'locked':'',false,`aria-pressed="${i===lv}"`)).join('')}</div>`
+}
+
+const shore=['野営地','工房','時計塔','門番','宝物庫','泉'];
+const shoreArt=['room8','room3','room7','boss0','room2','room4'];
+const actsHere=['デッキ調整','工房を使う','道をつなぐ','門番に挑む','宝箱を開く','HPを回復'];
+const siteEffects=['強化・交換・追加・除去を1回','全8種の強化や複製などを1回','好きな2島に常設の道を1本造る','砂門の番人を倒せばクリア','強化済みカードの入手や交換','HPを最大14回復'];
+const nextId=i=>((i%6)+6)%6;
+
+const pair=(a,b)=>a<b?[a,b]:[b,a];
+const samePair=(p,a,b)=>p&&p.includes(a)&&p.includes(b)&&a!==b;
+
+const passage=(w,to)=>to===w.loc?'待機':adjacent(w.loc,to,w)?'外周':samePair(w.road,w.loc,to)?'つないだ道':samePair(bridgeAt(w.t,w),w.loc,to)?'回転橋':'';
+const meets=(w,to)=>!w.hunted&&(to===lionAt(w.t+1,w)||(to===lionAt(w.t,w)&&w.loc===lionAt(w.t+1,w)));
+let dest=null,laying=false,anchor=null;
+function remap(){dest=null;laying=false;anchor=null}
+
+function backMap(msg=''){remap();change('map',msg)}
 function fight(e,shadow=null,firstMove=false){resetUI();begin(S,e,shadow,firstMove);S.message='';commit()}
-function enter(i,challenge=false){
- if(S.phase!=='map'||(challenge&&!startEncounter(i,true)))return;
- const now=chance(S);
- if(i===6){S.visits=0;S.route.push([S.floor,'boss']);fight(S.floor);return}
- const r=S.rooms[i];if(!r||r.used||S.visits<=0)return;
- S.visits--;r.used=true;r.times++;S.path.push(i);S.route.push(challenge?[S.floor,r.type,now.t]:[S.floor,r.type]);S.pickRoom=i;S.message='';
- if(r.enemy!==null)return fight(r.enemy,challenge?now:null,!!now?.calm);
- switch(r.type){
- case 'rest':return backMap('休息所でHPを'+heal(S,14)+'回復しました');
- case 'treasure':return reward('treasure');
- case 'workshop':return reward('workshop');
- case 'shrine':S.shards=chooseOffers(ids.filter(id=>cards[id].tag==='時'),3);return change('shrine');
- case 'event':{
- let options=events.map((_,i)=>i).filter(i=>!S.usedEvents.includes(i));if(!options.length){S.usedEvents=[];options=events.map((_,i)=>i)}
- S.event=one(options);S.usedEvents.push(S.event);S.prize=one(ids.slice(15));return change('event')
- }
- case 'tower':return change('tower')
- }
+
+function seeRules(){
+ const w=S.walk;
+ popup('回転橋の歩き方',`<p><b>${levels[S.level]}　${S.floor+1} / ${S.depth}層　合計${S.totalSteps}手</b></p><p>強敵は${foes[hunter()][0]}。${foes[hunter()][3]}<br>門番の盾は${turns[S.level]}手ごとに＋6。${w.reverse?'橋は3手ごとに一度、逆回転します。':''}</p>`+`<h3>これからの6手</h3><div class="ledger">${Array.from({length:6},(_,i)=>{
+ const t=w.t+i,h=bridgeAt(t);
+ return `<div><b>${i?'＋'+i:'今'}</b><span>${shore[h[0]]} ↔ ${shore[h[1]]}</span><span>${w.hunted?'討伐済み':hunterName()+' → '+shore[lionAt(t+1)]}</span></div>`
+ }).join('')}</div>`+
+ `${routeGuide}<h3>これまでの道のり</h3><p>${w.trail.length>36?'… › ':''}${w.trail.map(i=>i<0?'待機':shore[i]).join(' › ')}</p>`)
 }
-function rewind(i){
- if(S.phase!=='shrine'||S.rewind)return;
- let r=S.rooms[i];if(!r||r.type==='shrine'||!r.used||r.times!==1)return;
- r.used=false;S.rewind=true;S.visits++;backMap(rooms[r.type][0]+'を再開放。探索回数＋1')
+const routeGuide=`<p>北の門番を倒すと次の層へ進めます。最後の門番を倒すとクリアです。</p>
+<h3>島を自由に歩く</h3><p>青い縁が移動できる島です。島を選び、もう一度タップするか下のボタンで移動します。外周はどちらにも進めます。金の橋は移動か待機のたびに60°回転します。時計塔では隣り合わない島を結ぶ近道を造れます。</p>
+<h3>強敵を追うか、避けるか</h3><p>赤い矢印が示す行き先に同時に着くか、道ですれ違うと戦闘です。勝つと遺物を選べて、その層の門番の第1ラウンドで最も強い攻撃を封印します。敵と出会う手は、移動前に赤く表示されます。</p><h3>奇襲</h3><p>強敵と戦わず、3手以内に門番に挑むと共鳴が満タンになります。最初のラウンドから解放できます。</p>
+<h3>手数に上限はありません</h3><p>移動と待機だけが手数に入ります。寄り道すると門番の開戦時の盾が最大18増えます。各施設は1回ずつ利用でき、次の層に進むと復活します。自分で造った道は今の層だけに残ります。</p>`;
+function stepTo(to){
+ const w=S.walk;
+ if(S.phase!=='map'||laying||!Number.isInteger(to)||to<0||to>5||!passage(w,to))return;
+ const meet=meets(w,to),before=armor(w.t),from=w.loc;
+ if(w.loc===to)w.wait++;
+ else if(!adjacent(w.loc,to))w.cross++;
+ if(!w.usedRoad&&samePair(w.road,w.loc,to)){w.usedRoad=true;S.paths++}
+ w.loc=to;w.t++;S.totalSteps++;w.vis|=1<<to;w.trail.push(from===to?-1:to);if(w.trail.length>36)w.trail.shift();
+ remap();if(meet){sound('ready');S.route.push([S.floor,'elite']);fight(hunter());return}
+ sound('place');S.message=armor(w.t)>before?'門番の開戦時の盾が6増えました。':'';commit(false);
+ animateMove(from,w.t)
 }
+function go(){
+ if(laying||S.phase!=='map')return;
+ if(dest!==null){const j=dest;if(!passage(S.walk,j)){remap();draw();return}stepTo(j);return}
+ visitHere()
+}
+function chooseTile(i){
+ if(S.phase!=='map'||!Number.isInteger(i)||i<0||i>5)return;
+ const w=S.walk;sound('click');S.message='';
+ if(laying){
+  if(anchor===null){anchor=i;draw();return}
+  if(i===anchor){anchor=null;draw();return}
+  if(adjacent(i,anchor))return toast('外周ですでにつながっています');
+  popup('この2島をつなぎますか？',`<p><b>${shore[anchor]} ↔ ${shore[i]}</b></p><p>橋が回転しても、この道は残ります。両方向に1手で渡れます。</p>`+primary('span '+i,'ここに道を造る'));
+  return
+ }
+ if(i===w.loc){remap();draw();return}
+ if(i===dest&&passage(w,i)){go();return}
+ dest=i;draw()
+}
+function waitHere(){
+ if(S.phase!=='map'||laying)return;
+ const w=S.walk;S.message='';
+ if(meets(w,w.loc)){dest=w.loc;draw();return}
+ stepTo(w.loc)
+}
+function bindRoad(i){
+ const w=S.walk;if(S.phase!=='map'||w.loc!==2||!laying||w.road||anchor===null||i===anchor||i<0||i>5||!Number.isInteger(i)||adjacent(i,anchor))return;
+ w.road=pair(i,anchor);w.spent.push(2);sound('forge');backMap(w.road.map(n=>shore[n]).join('と')+'をつなぎました')
+}
+function visitHere(){
+ const w=S.walk,i=w.loc;
+ if(w.spent.includes(i)||S.phase!=='map')return;
+ if(i===3)return gatePopup();
+ if(i===2){laying=true;anchor=null;draw();return}
+ if(i===5){if(S.hp===S.max)return toast('HPは満タンです。あとで戻れます');w.spent.push(i);sound('loot');backMap('HPを'+heal(S,14)+'回復しました');return}
+ if(!w.offers[i])w.offers[i]={cards:dealCards(),branches:dealOptions()};
+ const offer=w.offers[i];
+ reward(i===0?'field':i===1?'workshop':'treasure',offer.cards,offer.branches)
+}
+function gateFight(){
+ if(S.phase!=='map'||S.walk.loc!==3)return;
+ S.route.push([S.floor,'boss']);sound('ready');const rush=!S.walk.hunted&&S.walk.t<=3;if(rush)gain(S,5);fight(gateId(),null,rush)
+}
+function leaveReward(){
+ if(S.phase!=='reward')return;
+ backMap(S.rewarded?S.message:'')
+}
+
+let pts=[];const coordinates=[[180,308],[68,243],[68,113],[180,48],[292,113],[292,243]];
+function between(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
+const XY=a=>a.map(n=>n.toFixed(1)).join(' ');
+function coastline(){
+ let n=43;
+ const rnd=()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296};
+ const stipple=Array.from({length:128},(_,i)=>{
+  const x=360*rnd(),y=364*rnd();
+  return `<path d="M${x} ${y}q4 -2 8 0t9 0" fill="none" stroke="#ecffff" opacity="${.14+.3*rnd()}" stroke-width="${.5+rnd()}"/>`
+ }).join('');
+ const edge=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-58 -32Q-66 2 -33 5T-9 26Q-7 44 5 47T25 21Q21 9 39 11T61 -16L47 -62Z" fill="#207ba9" opacity=".27" transform="scale(1.12)"/><path d="M-58 -32Q-66 2 -33 5T-9 26Q-7 44 5 47T25 21Q21 9 39 11T61 -16L47 -62Z" fill="#669391" stroke="#e6ffff" stroke-width="2"/><path d="M-58 -32Q-66 -2 -33 1T-9 20Q-7 37 5 40T25 15Q21 5 39 6T61 -16L47 -62Z" fill="#f1cd86"/><path d="M-58 -32Q-66 -9 -31 -6T-4 11Q0 30 6 34T20 11Q21 -2 38 -1T61 -16L47 -62Z" fill="#80be82"/>${[[0,12],[13,1],[-6,-3],[26,-10],[-22,-13]].map(([a,b])=>`<use href="#palmtree" x="${a}" y="${b}"/>`).join('')}</g>`;
+ return `<defs><linearGradient id="bay" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#abeee3"/><stop offset=".47" stop-color="#53bfce"/><stop offset="1" stop-color="#77d5da"/></linearGradient>
+ <linearGradient id="grass" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#bbe785"/><stop offset=".91" stop-color="#84c98a"/></linearGradient>
+ <radialGradient id="pool"><stop stop-color="#478abe"/><stop offset=".4" stop-color="#508ec3"/><stop offset="1" stop-color="#3485ad" stop-opacity="0"/></radialGradient>
+ <g id="palmtree"><ellipse cy="1" rx="7" ry="3.5" fill="#337d75" opacity=".4"/><path d="M1 1Q3 -5 0 -10" fill="none" stroke="#845629" stroke-width="2.3"/><path d="M0 -10Q4 -15 10 -8Q4 -9 2 -8Q7 -7 6 -2Q2 -6 0 -7Q-4 -2 -8 -5Q-6 -9 -2 -9Q-7 -10 -10 -8Q-5 -15 -1 -11Q-3 -15 0 -17Q3 -13 0 -10" fill="#19795e"/><path d="M-8 -10Q-4 -14 -1 -10Q3 -16 8 -10Q3 -12 0 -8Z" fill="#4bb570"/></g>
+ <g id="outcrop"><path d="M-9 0L-6 -7L0 -10L6 -7L9 0L4 3L-6 2Z" fill="#538391"/><path d="M-9 0L-6 -7L0 -10L6 -7L3 -3Z" fill="#e4d8bc"/><path d="M-9 0L3 -3L1 2L-6 2Z" fill="#88a79d"/></g>
+ <g id="islet"><path id="coast" d="M-40 3Q-47 -5 -36 -13Q-33 -24 -21 -24Q-9 -34 3 -30Q15 -32 23 -24Q41 -21 38 -10Q49 0 40 10Q40 20 23 24Q12 32 -1 27Q-23 30 -30 20Q-46 17 -40 3Z"/><use href="#coast" transform="translate(0 4) scale(1.18)" fill="#278fad" opacity=".43" stroke="#c4fcf5" stroke-width="1"/><use href="#coast" transform="translate(0 4)" stroke="#e9ffff" stroke-width="4" fill="#72967b"/><use href="#coast" fill="#ffdfa0"/><use href="#coast" transform="translate(0 -3) scale(.89)" fill="url(#grass)"/><ellipse rx="28" ry="22" cy="-3" fill="#fff0cd"/><use href="#palmtree" x="-31" y="1"/><use href="#palmtree" x="29" y="-6"/><use href="#outcrop" transform="translate(33 7) scale(.6)"/></g>
+ </defs><rect width="360" height="364" fill="url(#bay)"/><ellipse cx="180" cy="178" rx="196" ry="184" fill="url(#pool)"/>${stipple}
+ ${edge(32,-7,23)}${edge(331,-2,-26)}${edge(347,366,148)}${edge(29,369,208)}
+ ${[[53,42],[37,51],[321,52],[336,65],[12,183],[22,168],[337,192],[352,176],[299,322],[286,333],[76,319],[90,324]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.45:.81})"><ellipse rx="13" ry="5" fill="#c6f5ed"/><use href="#outcrop"/></g>`).join('')}
+ <path d="M20 72q5 -2 7 2q1 -4 6 -3M29 83q4 -2 6 1q2 -4 5 -3M270 37q5 -1 6 2q2 -4 6 -3M278 45q4 -1 6 2q2 -4 6 -4" fill="none" stroke="#28768b" stroke-width="1.2" stroke-linecap="round"/>
+ <g transform="translate(180 178)" fill="none" stroke="#d8ffff" opacity=".53"><circle r="93" stroke-dasharray="1 5.49" stroke-width="4"/><circle r="87"/><circle r="81" stroke-dasharray="2 12.14" stroke-width="8"/><circle r="58" stroke-dasharray="145 40"/></g>`
+}
+const sea=coastline();
+const shades=[[],['#aac8fe','#668ae5','#88c7fa','#334798','#4851a4','#628cde'],['#f4cdb0','#d77b78','#fada94','#8e4864','#b96c77','#c16d74'],['#c9acf5','#7965c9','#8c92e0','#382b74','#514286','#5f4e99'],['#ffda91','#dd866d','#f9c379','#9c4f3c','#bb7862','#bd7041'],['#88d8eb','#4579c5','#6fbcc7','#203570','#36508c','#567ace'],['#ffaf8c','#bc566a','#ec8970','#57284a','#973550','#b01e61'],['#7c75bd','#353575','#7564a4','#161846','#25224e','#423e84']];
+const seaByFloor=shades.map((colors,i)=>{
+ if(!i)return sea;
+ return ['#abeee3','#53bfce','#77d5da','#478abe','#508ec3','#3485ad'].reduce((out,c,k)=>out.replaceAll(c,colors[k]),sea)
+});
+function atlas(w){
+ pts=shore.map((_,i)=>coordinates[w.layout.indexOf(i)]);
+ const [a,b]=bridgeAt(w.t),prior=lionAt(w.t),next=lionAt(w.t+1);
+ const road=(i,j,kind)=>{
+  const active=passage(w,j)&&i===w.loc||passage(w,i)&&j===w.loc,black=kind==='fixed'?'#493192':kind==='ring'?'#265581':'#8e5622';
+  const tone=kind==='fixed'?'#e0d5ff':kind==='ring'?(active?'white':'#dbf4fd'):'#ffdf79';
+  const outer=kind==='ring'?7:kind==='fixed'?10:16,d='M'+XY(pts[i])+'L'+XY(pts[j]);
+  return `<g stroke-linecap="round" fill="none"><path d="${d}" stroke="#164570" stroke-width="${outer+2}" opacity=".26" transform="translate(0 2)"/><path d="${d}" stroke="${black}" stroke-width="${outer}"/><path d="${d}" stroke="${tone}" stroke-width="${outer-2.7}"/><path d="${d}" stroke="${kind==='fixed'?'#7658d5':kind==='ring'?(active?'#536ada':'#75adbd'):'#d89942'}" stroke-width="${kind==='bridge'?9:2.4}" stroke-dasharray="${kind==='bridge'?'1 7':'2 6'}" stroke-linecap="butt"/></g>`
+ };
+ const selected=dest!==null&&dest!==w.loc&&passage(w,dest);
+ const arrow=([x,y],[z,t],f,col)=>{
+  const at=between([x,y],[z,t],f);
+  return `<g transform="translate(${XY(at)}) rotate(${Math.atan2(t-y,z-x)*180/Math.PI})"><path d="M-7 -7L7 0L-7 7L-4 0Z" fill="${col}" stroke="white" stroke-linejoin="round" stroke-width="1.4"/></g>`
+ };
+ const chase=`<path d="M${XY(pts[prior])}L${XY(pts[next])}" stroke="#e54153" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 6"/>${arrow(pts[prior],pts[next],.51,'#d53040')}`;
+ const svg=`<svg class="bay" viewBox="0 0 360 364" aria-hidden="true">${seaByFloor[S.floor]}
+ ${w.layout.map((isle,i)=>road(isle,w.layout[nextId(i+1)],'ring')).join('')}
+ <g class="bridge">${road(a,b,'bridge')}</g>${w.road?road(...w.road,'fixed'):''}
+ ${selected?`<path d="M${XY(pts[w.loc])}L${XY(pts[dest])}" stroke="${meets(w,dest)?'#e24959':'#4431bd'}" stroke-width="4" stroke-dasharray="6 4" class="march"/>`:''}
+ ${w.hunted?'':chase}
+ <g transform="translate(180 178)"><circle r="33" cy="3" fill="#123858" opacity=".42"/><circle r="32" fill="#283460" stroke="#f9df96" stroke-width="2"/><circle r="26" stroke="#7887ae" stroke-width="1" fill="none"/>${Array.from({length:6},(_,i)=>`<path transform="rotate(${-60*i})" d="M-3 26L0 22L3 26L0 30Z" fill="${i===w.t%6?'#ffd87a':'#94a7c7'}"/>`).join('')}<text x="0" y="-6" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffe19c">STEP</text><text x="0" y="14" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#fff">${w.t%6+1}</text></g>
+ ${pts.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><use href="#islet" fill="#589797"/></g>`).join('')}
+ </svg>`;
+ const islands=shore.map((n,i)=>{
+  const here=w.loc===i,hasLion=!w.hunted&&i===prior,spent=w.spent.includes(i),can=laying?anchor===null||(!adjacent(anchor,i)&&anchor!==i):!here&&passage(w,i);
+  const cls='isle i'+i+(can?' can':'')+(here?' here':'')+(spent?' spent':'')+((laying?anchor:dest)===i?' pointed':'')+(hasLion?' lionhere':'');
+  const tag=here?'現在地':hasLion?hunterName():spent?'利用済み':can?'移動可':'';
+  let graphic=here?portrait(S.hero,'walker'):hasLion?art(artEnemy(hunter()),'prowler'):art(i===3?artEnemy(gateId()):shoreArt[i],'landmark');
+  return btn('isle '+i,graphic+`<span class="place">${n}${spent?ico('done'):''}</span>${here||hasLion?`<em>${here?'現在地':hunterName()}</em>`:''}`,cls,false,`style="left:${pts[i][0]*100/360}%;top:${pts[i][1]*100/364}%" aria-label="${n} ${tag}" aria-pressed="${(laying?anchor:dest)===i}"`)
+ }).join('');
+ return `<section class="seamap">${svg}${islands}${btn('clockinfo','','dialTap',false,'aria-label="時計の説明と6手先の予定"')} </section>`
+}
+function animateMove(i,k){
+ if(!prefs.motion||!Element.prototype.animate||S.phase!=='map')return;
+ const ease={duration:360,easing:'cubic-bezier(.19,.67,.32,1)'};
+ const rotate=$('.bridge');
+ if(rotate)rotate.animate([{transform:'rotate('+((bearing(k-1)-bearing(k))*60)+'deg)'},{transform:'rotate(0)'}],ease);
+ const delta=(el,j,l)=>{
+  if(!el||j===l)return;
+  const field=$('.seamap').getBoundingClientRect();
+  const x=(pts[j][0]-pts[l][0])*field.width/360,y=(pts[j][1]-pts[l][1])*field.height/364;
+  el.animate([{translate:x+'px '+y+'px'},{translate:(x*.5)+'px '+(y*.5-10)+'px'},{translate:'0 0'}],ease)
+ };
+ delta($('.walker'),i,S.walk.loc);delta($('.prowler'),lionAt(k-1),lionAt(k))
+}
+
+function map(){
+ const w=S.walk,t=w.t,step=dest!==null,at=step?dest:w.loc,spent=w.spent.includes(at),can=passage(w,at),risk=can&&meets(w,at),next=bridgeAt(t+1);
+ let headline=shore[at],message=spent?'この場所は利用済みです。通り抜けは自由です。':siteEffects[at],tag='現在地',left=btn('stay',ico('time')+'待つ','waitHere'),right='',extra='';
+ if(!step&&S.message){extra=S.message}
+ if(at===3)message=foes[gateId()][0]+'　HP '+maxEnemy(S,gateId())+'　盾 '+gateShield(t+(step&&can?1:0));
+ if(!step&&!extra&&w.reverse&&t%3===2)extra='次の1手で橋が逆回転します';
+ if(at===3&&!w.hunted&&!risk&&can&&t+(step?1:0)<=3)extra='奇襲　共鳴が満タンで開戦します';
+ if(laying){
+  headline='常設の道を造る';message=anchor===null?'出発する島をタップしてください':shore[anchor]+'とつなぐ島を選択してください';
+  tag=anchor===null?'1 / 2':'2 / 2';left='';right=btn('cancelDest','建設をやめる','cancelEdit');
+ }else if(step){
+  left=btn('cancelDest','戻る','waitHere');
+  if(!can){
+   tag='見渡す';right=btn('cancelDest','現在地へ','primary');left='';
+   message+='　今は直接渡れません。';
+  }else{
+   tag=can+'　1手';right=btn('walk',risk?'戦闘へ進む':shore[at]+'へ移動'+arrow,'primary '+(risk?'dangerWalk':''));
+   if(risk){headline=(at===w.loc?'待機':shore[at])+'で'+hunterName()+'と戦闘';message='敵HP '+maxEnemy(S,hunter())+'　勝利で遺物＋門番のSTEP '+sealAttack().t+'を封印'}
+  }
+ }else{
+  right=btn('walk',actsHere[at]+(spent?'済み':''),'primary',spent||at===5&&S.hp>=S.max);
+  if(at===5&&!spent&&S.hp>=S.max)message='HPは満タンです。あとで戻って回復できます。';
+  if(at===3)message='HP '+maxEnemy(S,gateId())+'　開戦時の盾 '+gateShield(t)+(w.hunted?'　STEP '+S.sealed.t+'封印済み':lastFloor()?'　最終戦':'　勝利で次の層へ');
+  if(!t&&!extra&&!laying)extra='強敵を避けて3手以内に門番へ挑むと奇襲';
+  if(spent)right=btn('clockinfo',ico('help')+'道と巡回を確認','primary');
+ }
+ const until=turns[S.level]-t%turns[S.level];
+ const future={...w,t:t+1,loc:at};
+ const moves=shore.filter((_,i)=>i!==at&&passage(future,i));
+ const directions=laying?'隣り合わない島をつなげます':step?(!can?'青い縁の島を経由して移動できます':risk?'強敵と出会います。戻っても時間は進みません':'到着後の行き先　'+moves.join('・')):'青い縁の島をタップして移動先を選択';
+ root.innerHTML=headerHTML()+`<div class="hud"><div class="traveler"><b>${styles[S.hero][0]}</b><span>HP <strong>${S.hp}</strong> / ${S.max}</span></div>${lifeBar(S.hp,S.max)}<div class="inventory"><span>共鳴 ${meter(S.meter)}</span>${btn('relics',ico('jewel')+'遺物 '+S.relics.length,'link')}</div></div>
+ <div class="row wayhead"><b>経過 ${t}手</b><span>${armor(t)<18?'あと'+until+'手で門番の盾＋6':'門番の追加盾＋18'}</span>${btn('clockinfo',ico('help')+'歩き方','link')}</div>
+ ${atlas(w)}
+ <div class="sailing"><div class="prow">${ico('next')}${w.hunted?'強敵を撃破':hunterName()+' → '+shore[lionAt(t+1)]}</div><div>${ico('refresh')}次の橋　${next.map(n=>shore[n]).join(' ↔ ')}</div></div>
+ <div class="destination ${step&&risk?'warning':''}" aria-live="polite"><div class="token">${art(step&&risk?artEnemy(hunter()):at===3?artEnemy(gateId()):shoreArt[at])}</div><div><div class="there"><b>${headline}</b><small>${tag}</small></div><p>${message}</p></div></div>
+ <div class="goTip">${extra||directions}</div>`;
+ bar.innerHTML=`<div class="row expedition">${left}${right}</div>`;
+}
+
 function chooseOffers(list,count=4,kind='card'){
  const pool=shuffle(list);
  const matched=pool.filter(x=>(kind!=='card'||!S.deck.some(c=>c.id===x))&&joinable(S,x,kind).length);
@@ -1155,7 +1610,7 @@ function getRelic(){
 function takeRelic(id){
  if(S.phase!=='relic'||!S.options.includes(id)||has(S,id))return;
  S.relics.push(id);if(id==='vessel'){S.max+=10;heal(S,10)}
- backMap(trinkets[id][0]+'を入手')
+ backMap(trinkets[id][0]+'を入手'+(id==='heart'?'　HPを'+heal(S,4)+'回復':''))
 }
 // Non-stacking upgrades. Each card keeps its own enhancement when exchanged.
 const alterations={
@@ -1185,11 +1640,7 @@ function dealOptions(){
  const choices=shuffle(keys.filter(k=>!(S.previousMods||[]).includes(k)));
  return ['force',...choices.slice(0,2)]
 }
-function fieldEdit(){
- if(S.phase!=='map'||S.visits<=0)return;
- if(!S.fieldOffer)S.fieldOffer={cards:dealCards(),branches:dealOptions()};
- reward('field',S.fieldOffer.cards,S.fieldOffer.branches)
-}
+
 function reward(origin,list=null,branches=null){
  S.origin=origin;S.rewarded=false;
  S.pool=list||dealCards();S.branches=branches||dealOptions();
@@ -1227,7 +1678,7 @@ function offered(id,c=null){
 }
 function modify(i,k=''){
  if(S.phase!=='reward'||S.rewarded||!modes().includes(task))return;
- if(S.origin==='field'&&(!S.fieldOffer||S.visits<=0))return;
+ if(S.walk.spent.includes(S.walk.loc))return;
  let label='';
  if(task==='add'&&S.pool.includes(i)){
   const c=offered(i);S.deck.push(c);label=labelCard(c)+'を追加'
@@ -1249,38 +1700,7 @@ function modify(i,k=''){
  }
  if(!label)return;
  S.rewarded=true;S.message=label;S.lastEdit=label;sound(['up','fuse'].includes(task)?'forge':'loot');
- if(S.origin==='field'){
-  S.visits--;S.route.push([S.floor,'field',task]);S.fieldOffer=null;S.previousCards=S.pool;S.previousMods=S.branches;
-  return backMap(label)
- }
- resetUI();commit()
-}
-function leaveReward(){
- if(S.phase!=='reward')return;
- if(echoPrize(S)){S.shadow=null;return regularLoot()}
- if(S.origin==='boss'){S.floor++;openFloor()}
- else backMap(S.rewarded?S.message:S.origin==='field'?'':'部屋を後にしました')
-}
-function pathName(item){
- return item[1]==='boss'?'門番':item[1]==='field'?modesText[item[2]]||'調整':rooms[item[1]][0]+(item[2]?'（影 S'+item[2]+'）':'')
-}
-
-function chooseEvent(k){
- if(S.phase==='tower'){if(k===1&&S.hp>7){S.hp-=7;getRelic()}else if(k===0){S.meter=5;backMap('共鳴が満ちました')}return}
- if(S.phase!=='event')return;
- const obtain=(id,up=0)=>{let c=make(id,up);S.deck.push(c);backMap(nameOf(c)+'を獲得')};
- const life=n=>backMap('HPを'+heal(S,n)+'回復しました');
- const expand=n=>{S.max+=n;S.hp+=n;backMap('最大HPと現在HP＋'+n)};
- switch(S.event){
- case 0:if(k)life(5);else if(S.hp>5){S.hp-=5;obtain(S.prize,1)}break;
- case 1:k?life(12):expand(5);break;
- case 2:k?obtain(S.prize):reward('remove');break;
- case 3:if(k)reward('find',['spark','cinder','eruption','fire']);else{S.meter=5;backMap('共鳴が満ちました')}break;
- case 4:reward(k?'up':'copy');break;
- case 5:if(k)life(7);else if(S.hp>8){S.hp-=8;getRelic()}break;
- case 6:reward('find',chooseOffers(ids.filter(id=>cards[id].tag===(k?'刃':'盾'))));break;
- case 7:if(k)expand(4);else{S.visits++;backMap('探索回数＋1')}break;
- }
+ S.walk.spent.push(S.walk.loc);return backMap(label)
 }
 function afterRound(out){
  const entries=out.frames.filter(a=>a.side!=='none').map(a=>[a.step,a.title,a.detail+(a.effects?'　◆ '+a.effects.map(r=>r.name).join('・'):''),a.chain]);
@@ -1289,18 +1709,11 @@ function afterRound(out){
  if(out.fired.length){for(const a of out.fired)seen.add(a.id);store(STORE+'-discovered',[...seen])}
  S=out.s;S.log=[...entries.map(([t,title,d])=>(t?'S'+t+'　':'')+title+'　'+d).reverse(),...S.log].slice(0,60);
  S.longest=Math.max(S.longest||0,out.chainMax);S.lastDamage=out.roundDamage;
- if(S.hp<=0){change('lose');return}
- if(S.ehp<=0){
-  if(S.shadow&&S.e>=4)S.sealed={...S.shadow};
-  S.wins++;S.bonus=heal(S,(has(S,'heart')?4:0)+(S.e<3?10:0));
-  S.endLog.push([S.e,S.round,S.hp]);change(S.e===3?'win':'victory');return
- }
+ if(S.hp<=0||S.ehp<=0){finishBattle(S.hp>0);return}
  let was=S.rage;round(S);resetUI();S.message=!was&&S.rage?'第二形態　'+foes[S.e][2]+' 発動':'前回の与ダメージ '+S.lastDamage;commit()
 }
 function claim(){
- if(S.phase!=='victory')return;
- if(S.shadow&&S.e>=4)return reward(S.e>=8?'shadowElite':'shadowGuard');
- regularLoot()
+ if(S.phase==='victory'&&!isBoss(S.e))getRelic()
 }
 function arrange(index,target){
  if(playing||S.phase!=='plan')return;
@@ -1319,16 +1732,16 @@ function newHand(){
 
 
 const $=s=>document.querySelector(s),root=$('#game'),bar=$('#bar'),sheet=$('#sheet'),panel=$('#panel');
-const artEnemy=i=>i<4?'boss'+i:'minor'+(i-4),rid=t=>Object.keys(rooms).indexOf(t);
+const artEnemy=i=>i>=13?'boss'+(i-13)+'echo':i<4?'boss'+i:'minor'+(i-4),rid=t=>Object.keys(rooms).indexOf(t);
 const figure=(no,cls='')=>{
  if(no===16)return `<i class="pic void ${cls}" aria-hidden="true">${voidPlate}</i>`;
  return `<i class="pic fig f${no} ${cls}" aria-hidden="true" style="--fx:${no%4*100/3}%;--fy:${Math.floor(no/4)*100/3}%"></i>`
 };
 const portrait=(id,css='')=>figure(id,css);
-const landscape=(id,cls='')=>`<div class="land p${id} ${cls}" aria-hidden="true"><i style="--ly:${id*100/3}%"></i></div>`;
+const landscape=(id,cls='')=>`<div class="land p${id%4} ${id>=4?`afterglow zone${id}`:``} ${cls}" aria-hidden="true"><i style="--ly:${id%4*100/3}%"></i></div>`;
 const voidPlate=`<svg viewBox="0 0 140 140" fill="#172336"><circle cx="70" cy="55" r="44" fill="none" stroke="#b32618" stroke-width="2"/><circle cx="70" cy="55" r="48" stroke="#172336" fill="none" stroke-dasharray="1 4" stroke-width="6"/>${Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5} 70 55)" d="M69 1L75 17L71 34L67 19Z"/>`).join('')}<path d="M69 21L78 42 98 58 109 124 82 115 71 139 33 114 21 125 44 54 63 43Z"/><path d="M65 26L42 65 35 115 55 81 46 116 75 62 82 114 81 66 98 103 89 60Z" fill="#324459"/><path d="M39 56Q70 16 101 56Q69 96 39 56"/><path d="M48 56Q70 37 92 56Q70 72 48 56" fill="#e64622"/><path d="M70 44Q78 54 70 66Q61 54 70 44"/><path d="M26 73L6 84 18 90ZM108 76L126 95 132 81ZM14 62L6 67 16 72ZM118 68L135 54 130 71Z"/></svg>`;
 const art=(name,other='')=>{
- const v=parseInt(name.match(/\d+/)?.[0]||'0');
+ if(name.endsWith('echo'))other+=' deepFace';const v=parseInt(name.match(/\d+/)?.[0]||'0');
  if(name.startsWith('boss')||name.startsWith('minor'))return figure(v+(name.startsWith('boss')?4:8),other);
  const idx=name.startsWith('room')?v+16:v;
  return `<i class="pic print ${name} ${other}" aria-hidden="true" style="--sx:${idx%5*25}%;--sy:${Math.floor(idx/5)*25}%"></i>`
@@ -1342,6 +1755,8 @@ const word=`<svg class="titlemark" viewBox="0 0 522 75" role="img" aria-label="C
  M228 63V15H229L264 60H265V12 M363 12V59H393 M408 12V63 M424 16H464 M444 16V63 M479 12V63 M479 37H518 M518 12V63" />
  <circle cx="188" cy="37.5" r="22.6"/></g><g transform="translate(279 3.5) scale(.68)">${orbit}</g></svg>`;
 const icons={
+ trophy:'M6 3H18V9C18 13 15 16 12 16S6 13 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V20M7 21H17',
+ lock:'M6 10H18Q20 10 20 12V19Q20 21 18 21H6Q4 21 4 19V12Q4 10 6 10ZM7 10V7A5 5 0 0 1 17 7V10M12 14V17',
   book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
   discover:'M10.5 2Q11.4 10 19 11Q11.4 12 10.5 20Q9.6 12 2 11Q9.6 10 10.5 2ZM19 15V21M16 18H22M19 2V6M17 4H21',
   help:'M22 12A10 10 0 1 1 2 12A10 10 0 0 1 22 12ZM9 9A3 3 0 1 1 13 12C12 12.5 12 13.25 12 14M12 17H12.1',
@@ -1365,21 +1780,19 @@ const ico=(type,css='')=>`<svg class="glyph ${css}" viewBox="0 0 24 24" fill="no
 const navItem=(act,txt,id,iconOnly=false)=>btn(act,ico(id)+(iconOnly?'':txt),'sm '+(iconOnly?'gear':''),false,`aria-label="${txt}"`);
 const arrow=ico('right','arrow');
 function headerHTML(){
- return `<header class="row"><div class="logo"><small>${S.floor+1}<span>/4</span></small><b>${floors[S.floor]}</b></div><nav>${navItem('deck','デッキ','deck')}${navItem('bonds all','発見録','discover')}${navItem('menu','設定','gear',true)}</nav></header>`
+ return `<header class="row"><div class="logo"><small>${S.floor+1}<span>/${S.depth}</span></small><b>${floors[S.floor]}</b></div><nav>${navItem('deck','デッキ','deck')}${navItem('bonds all','発見録','discover')}${navItem('menu','設定','gear',true)}</nav></header>`
 }
 function title(){
  const h=prefs.hero,lv=prefs.level;
  root.innerHTML=`<div class="cover">
- <header class="row mainNav"><div class="edition">${sun()}<small>v0.15</small></div><nav>${navItem('bonds all','発見録','discover')}${navItem('book','図鑑','book')}${navItem('help','遊び方','help')}${navItem('menu','設定','gear',true)}</nav></header>
+ <header class="row mainNav">${btn('archive '+prefs.depth,ico('trophy')+'記録','edition scores')}<nav>${navItem('bonds all','発見録','discover')}${navItem('book','図鑑','book')}${navItem('help','遊び方','help')}${navItem('menu','設定','gear',true)}</nav></header>
  <h1>${word}</h1><div class="kana">時の遺跡</div></div>
  <section class="choose">${label('探索者を選ぶ',sm('initial',ico('deck')+'初期デッキ'+ico('next')))}
  <div class="styles">${styles.map(([name],i)=>btn('hero '+i,`${portrait(i)}<strong>${name}</strong>${h===i?ico('done','check'):''}`,'kit k'+i+(h===i?' chosen':''),false,`aria-pressed="${h===i}"`)).join('')}</div>
  <div class="profile" aria-live="polite">${ico(['target','guard','time','fire'][h])}<b>${['一撃','反撃','連鎖','炎上'][h]}型</b><span>${styles[h][1]}</span></div>
- ${label('難易度',`初期HP <b>${[62,54,48][lv]}</b>`)}
- <div class="opts level">${levels.map((x,i)=>btn('level '+i,`<strong>${x}</strong><span>${['やさしい','標準','難しい'][i]}</span>`,i===lv?'on':'',false,`aria-pressed="${i===lv}"`)).join('')}</div></section>`;
- bar.innerHTML=primary('start','遺跡に入る'+arrow)
+ ${coursePicker(lv)}</section>`;
+ bar.innerHTML=primary('start',prefs.depth+'層を探索する'+arrow)
 }
-
 const btn=(a,t,cl='',off=false,attrs='')=>`<button type="button" data-act="${a}" class="${cl}" ${off?'disabled':''} ${attrs}>${t}</button>`;
 const sm=(a,t)=>btn(a,t,'sm');
 const primary=(a,t,off=false)=>btn(a,t,'primary',off);
@@ -1441,118 +1854,34 @@ function tile(c,action='',cl='',off=false,attr='',extra=''){
  return action?btn(action,body,cls,off,attr):`<div class="${cls}">${body}</div>`
 }
 
-function pulseBar(){
- const now=chance(S),index=3-S.visits;
- if(S.visits<=0&&!S.sealed)return '';
- const title=S.sealed?'一撃を封印':now?.calm?'先手の好機':'門番の影';
- const subtitle=S.sealed?'STEP '+S.sealed.t+' を阻止':now?.calm?'道中の初回AP＋1':'乱入を選べます';
- const row=orderOf(S).map((a,i)=>{
-  const past=i<index,here=i===index,locked=S.sealed&&!a.calm&&S.sealed.id!==a.id;
-  const top=past?'終了':here?'今回':(i+1)+'回目';
-  let desc=a.calm?'先手 AP＋1':locked?'通常戦':S.sealed?.id===a.id&&!a.calm?'封印済み':'S'+a.t+'　攻'+a.v;
-  return `<span class="beat ${past?'passed':here?'now':''} ${a.calm?'blue':locked?'locked':''}"><small>${top}</small><b>${desc}</b></span>`
- }).join('');
- return btn('schedule',`<span class="pulseText"><strong>${title} <i>?</i></strong><small>${subtitle}</small></span><span class="beats">${row}</span>`,'pulseBar')
-}
+
 function timelineRow(acts,sealed=null){
  return '<div class="miniTime">'+Array.from({length:6},(_,n)=>{
   let here=acts.filter(a=>a.t===n+1);
-  let hits=here.map(a=>`<b class="${a.shadow?'shHit':sealed?.id===a.id?'sealedHit':a.a==='a'?'coral':'mint'}">${a.shadow?'影'+a.v:intentLabel(a)}</b>`).join('');
+  let hits=here.map(a=>`<b class="${a.shadow?'shHit':sealed?.id===a.id?'sealedHit':a.a==='a'?'coral':'mint'}">${sealed?.id===a.id?'封印':a.shadow?'影'+a.v:intentLabel(a)}</b>`).join('');
   return `<div><small>${n+1}</small>${hits||'<b>·</b>'}</div>`
  }).join('')+'</div>'
 }
-function pulseInfo(){
- const index=3-S.visits;
- const rows=orderOf(S).map((a,i)=>{
-  const elapsed=i<index,active=i===index,stopped=S.sealed&&!a.calm&&a.id===S.sealed.id;
-  const main=a.calm?'道中の戦闘で初回AP＋1':stopped?'STEP '+a.t+' の攻撃を封印済み':S.sealed?'通常戦のみ':oneHit(a)+' の乱入を選択可';
-  return `<div class="timeItem ${active?'activeBeat':elapsed?'expired':''}"><b>${active?'今回':i+1+'回目'}</b><span>${main}</span></div>`
- }).join('');
- popup('探索のタイムライン',`<div class="when">${rows}</div><p>部屋に入るかデッキ調整を確定すると、予定が1つ進みます。探索回数が戻ると予定も戻ります。</p>
- <h3>門番の影</h3><p>各層で1度だけ、守護者の間か封印の間に門番の攻撃を呼び込めます。同じ攻撃が毎ラウンド増える代わりに、勝つと通常報酬に強化が1枚分加わります。</p>
- <p>影と同じSTEPに連鎖する攻撃を置くと迎撃。盾や遅延も有効です。</p>
- <h3>門番の初回行動</h3>${timelineRow(opening(S,S.floor),S.sealed)}<p>${S.sealed?sealText(S)+'しました。':'乱入戦に勝つと、呼び込んだ一撃が門番戦の最初のラウンドから消えます。'}</p>`)
-}
-function fightOptions(i,head,desc){
- const r=S.rooms[i],x=chance(S),acts=opening(S,r.enemy),hard=x&&!x.calm,elite=r.type==='elite';
- let html=head;
- const loot=elite?'遺物1個':'デッキ調整1回';
- if(hard){
-  html+=`<div class="riskBox"><div class="row"><b>門番の影が乱入</b><small>毎ラウンド</small></div>
-  <p>${oneHit(x)} が追加されます。</p>${timelineRow(addShadow({shadow:x},acts))}
-  <div class="interTip">初回の予定。影は同じSTEPに連鎖攻撃を置くと迎撃できます。</div>
-  <div class="payoff"><span>勝利で　${prizeText(r.type)}</span><small>門番戦の初回からSTEP ${x.t} の攻撃が消えます。</small></div>
-  ${btn('risk '+i,'乱入ありで戦う　›','riskGo')}</div>
-  <div class="safeBox"><div class="row"><b>通常戦</b><span>${loot}</span></div>${btn('enter '+i,'通常戦に進む','safeGo')}</div>
-  <small class="costLine">どちらも探索1回を消費　・　乱入は各層1回まで</small>`
- }else{
-  html+=`<p>${desc}</p>${x?.calm?'<div class="payoff">先手の好機　最初のラウンドはAP＋1</div>':''}
-  <h3>最初のラウンド</h3>${timelineRow(acts)}<p class="gold">探索回数を1回使います。</p>${primary('enter '+i,'戦闘へ')}`
- }
- popup(rooms[r.type][0],html)
-}
-function winShadow(){
- if(!S.shadow||S.phase!=='victory')return '';
- const prize=S.e>=8?'全8種':'3択';
- return `<div class="sealNote">${art('boss'+S.floor)}<div><b>門番の影を撃破</b><small>${sealText(S)}</small><span>追加強化 1枚（${prize}）</span></div></div>`
-}
+
 function challengeHint(b,big){
  if(b.shadow){
   if(big?.broken)return '影を迎撃　攻撃＋5';
   if(big?.cut)return '門番の影を消去';
   return '影と同じSTEPで連鎖攻撃すると迎撃'
  }
- if(b.e===b.floor&&b.sealed&&b.round===1)return 'STEP '+b.sealed.t+' の攻撃を封印中';
- if(b.firstMove&&b.round===1)return '先手の好機　AP＋1';
+ if(isBoss(b.e)&&b.sealed&&b.round===1)return 'STEP '+b.sealed.t+' の攻撃を封印中';
+ if(b.firstMove&&b.round===1)return '奇襲　共鳴5で開戦';
  return ''
 }
 
 
-function map(){
- const mapTop=`<section class="mapTop">${landscape(S.floor)}<div class="mapData"><div class="row"><strong>${styles[S.hero][0]}</strong><span>共鳴 ${meter(S.meter)}</span>${btn('relics',ico('jewel')+'遺物 '+S.relics.length+ico('next'),'link')}</div>${mini()}</div></section>`;
- const turn=chance(S);
- const path=S.route.filter(a=>a[0]===S.floor).map(pathName).join(' › ');
- let tiles=S.rooms.map((r,i)=>{
-  let [name,descr]=rooms[r.type];
-  const fightRoom=r.enemy!==null&&!r.used&&turn;
-  const risk=fightRoom&&!turn.calm;
-  const badge=fightRoom?'<span class="riskMark '+(risk?'':'lightMark')+'">'+(risk?'乱入可':'AP＋1')+'</span>':'';
-  return btn('visit '+i,badge+`${art(r.enemy!=null?artEnemy(r.enemy):'room'+rid(r.type))}<span class="topleft">${r.used?'探索済み':r.times?'再開放':r.enemy!==null?'HP '+maxEnemy(S,r.enemy):''}</span><strong>${name}</strong><small>${risk?prizeText(r.type):descr}</small>`,'room room-'+r.type+' '+(r.enemy!==null?'encounter ':'')+(risk?'riskRoom ':'')+(r.used?'done':''),r.used||!S.visits)
- }).join('');
- root.innerHTML=headerHTML()+mapTop+pulseBar()+`<div class="row maplabel"><b>${S.visits?'行き先を選ぶ':'探索終了'}</b><strong>残り ${S.visits} 回</strong></div>${S.message?`<div class="notice">${S.message}</div>`:''}${S.visits?btn('field',art('room8')+'<div><b>デッキ調整</b><small>強化・交換・追加・除去</small></div><span>探索1回 ' + ico('next') + '</span>','fieldEntry'):''}<section class="mapTiles">${tiles}</section>${path?`<p class="path">${path}</p>`:''}`;
- bar.innerHTML=btn('visit 6',`${art(artEnemy(S.floor))}<span><small>門番　HP ${maxEnemy(S,S.floor)}${S.sealed?'　S'+S.sealed.t+' 封印済み':''}</small><b>${foes[S.floor][0]}</b></span><strong>挑戦 ${arrow}</strong>`,'gate')
-}
-function visit(i){
- let boss=i===6,r=S.rooms[i],e=boss?S.floor:r.enemy;
- let name=boss?'階層の門番':rooms[r.type][0];
- let detailText=boss?'勝利すると'+(S.floor===3?'遺跡踏破。':'HPを最大10回復し、デッキを編集できます。'):( {
- rest:S.hp===S.max?'HPはすでに満タンです。':'HPを'+Math.min(S.max-S.hp,14)+'回復します。',
- treasure:'4属性から2枚ずつ、計8枚の基礎強化済みカードを提示。追加・交換のほか、手持ちの強化や除去も選べます。',
- guard:'勝利報酬でカードの強化・交換・追加・除去・合成から1つを選びます。',
- elite:'勝利すると遺物を1個選べます。',
- tower:'共鳴を最大までためるか、HPを7使い遺物を手に入れます。',
- workshop:'全8種から強化を選び、付け替えも可能です。交換・追加・除去・合成・複製も選べます。',
- shrine:'訪問済みの部屋を再開放（探索回数＋1）するか、手持ち1枚を時間カードに変えます。',
- event:'ランダムな出来事が起こり、行動を選べます。'
- })[r.type];
- const head=e!==null?`<div class="foePreview">${art(artEnemy(e))}<div><b>${foes[e][0]}　HP ${maxEnemy(S,e)}</b><p>${foes[e][2]}　${foes[e][3]}</p></div></div>`:'';
- if(!boss&&e!==null)return fightOptions(i,head,detailText);
- const openingInfo=boss?'<h3>最初のラウンド</h3>'+timelineRow(opening(S,S.floor),S.sealed)+(S.sealed?'<p class="mint">'+sealText(S)+'済み</p>':''):'';
- popup(name,head+openingInfo+`<p>${detailText}</p><p class="gold">${boss?(S.visits?'残りの探索 '+S.visits+' 回を放棄します。':'門番を倒して先へ進みます。'):'探索回数を1回使います。'}</p>`+primary('enter '+i,e===null?'入る':'戦闘へ'))
-}
+
 function page(title,desc,illustration,body,footer){
  root.innerHTML=headerHTML()+`<div class="banner">${art(illustration)}<h1>${title}</h1></div>${mini()}<p class="intro">${desc}</p>${body}`;bar.innerHTML=footer
 }
 function roomPage(){
  let k=S.phase;
- if(k==='shrine'){
-  let prev=S.rooms.map((r,i)=>r.used&&r.times===1&&r.type!=='shrine'?btn('rewind '+i,rooms[r.type][0]+'を再開放　›','option'):'').join('');
-  page('時間の神殿','どちらかの力を一度だけ使えます。','room5',label('部屋を再開放','探索回数＋1')+(prev||'<p>まだ再開放できる部屋はありません。</p>')+label('時間カードへ改変','強化状態を維持')+`<div class="grid3">${S.shards.map(id=>tile(make(id),'convert '+id)).join('')}</div>`,sm('back','何もせず戻る'));return
- }
- if(k==='tower'||k==='event'){
-  let [name,desc,a,b]=k==='tower'?['観測所','星の光をどちらに集めますか。','共鳴を最大にする','HPを7使って遺物を選ぶ']:events[S.event];
-  page(name,desc,k==='tower'?'room7':'room6',(k==='event'&&[0,2].includes(S.event)?`<div class="prize">${tile(make(S.prize,S.event===0?1:0))}</div>`:'')+btn('event 0',a+'　›','option',k==='event'&&((S.event===0&&S.hp<=5)||(S.event===5&&S.hp<=8)||(S.event===2&&S.deck.length<=6)))+btn('event 1',b+'　›','option',k==='tower'&&S.hp<=7),sm('back','立ち去る'));return
- }
+
  if(k==='relic')page('遺物を選ぶ','効果は今回の探索が終わるまで続きます。','room2',S.options.map(relicChoice).join(''),sm('back','受け取らずに戻る'))
 }
 const workTitle={shadowElite:'追加強化　全8種',shadowGuard:'追加強化　3択',field:'デッキ調整',guard:'戦闘報酬',boss:'時の祭壇',treasure:'宝物庫',workshop:'工房',convert:'時間の神殿'};
@@ -1571,7 +1900,7 @@ function menuTiles(){
 }
 function availability(){
  let s=S.origin;
- if(s==='field')return '候補は自由に見比べられます。変更を確定すると探索回数を1回使います。';
+ if(s==='field')return '変更できるのは1回です。確定するまでは何度でも戻れます。';
  if(s==='workshop')return '工房では、強化済みのカードも全8種から付け替えられます。';
  if(s==='treasure')return '追加・交換の候補はすべて基礎強化済み。交換時は手持ちの強化を優先します。';
  return '好きな方法でデッキを1回変更できます。'
@@ -1606,7 +1935,7 @@ function rewardPage(){
  if(!task&&all.length===1)task=all[0];
  if(origin==='convert')pick=S.pool[0];
  const field=origin==='field',done=S.rewarded,artId=origin==='workshop'?'room3':origin==='convert'?'room5':field?'room8':'room2';
- let sub=echoPrize(S)?'門番の影を撃破　／　この後に通常報酬':field?'探索残り '+S.visits+' 回':done?'変更済み':'変更は1回まで';
+ let sub='変更は1回まで　／　時間消費なし';
  let body='';
  if(done)body=`<div class="finishEdit"><small>変更完了</small><h2>${S.message}</h2><p>デッキ　${S.deck.length}枚</p>${sm('deck','デッキを確認')}</div>`;
  else if(!task)body='<p class="shopIntro">'+availability()+'</p>'+menuTiles();
@@ -1623,9 +1952,7 @@ function switchMode(k){
  if(S.phase!=='reward'||S.rewarded||(k&&!modes().includes(k)))return;
  task=k;pick=null;tagFilter='all';draw();window.scrollTo(0,0)
 }
-function promptCost(){
- return S.origin==='field'?'<p class="pay">確定すると探索回数を1回消費します。</p>':''
-}
+function promptCost(){return '<p class="pay">この島での変更は1回までです。</p>'}
 function lookCard(id){
  if(S.phase!=='reward'||S.rewarded||!S.pool.includes(id)||!['add','replace'].includes(task))return;
  if(task==='add')return popup('カードを追加',bigCard(offered(id))+promptCost()+primary('add '+id,'追加する'));
@@ -1662,23 +1989,18 @@ function confirmEdit(i){
  popup('カードの'+modesText[task],bigCard(c,next?'手放すカード':'')+(next?bigCard(next,'変更後'):'')+msg+promptCost()+primary('modify '+i,modesText[task]+'する'))
 }
 
-function results(){
- const win=S.phase==='win',dead=S.phase==='lose',final=dead||win;
- root.innerHTML=headerHTML()+`<div class="result ${win?'vista0':artEnemy(S.e)} ${dead?'dead':''}">${landscape(S.floor)}${win?portrait(S.hero):art(artEnemy(S.e))}<div class="over">${win?'CLEAR':dead?'DEFEAT':'VICTORY'}</div><h1>${win?'遺跡踏破':dead?'探索終了':foes[S.e][0]+'を撃破'}</h1></div>${mini()}<p class="intro">${dead?'第'+(S.floor+1)+'階層で'+foes[S.e][0]+'に敗れました。':win?'暦王の機構を止め、太陽を取り戻しました。':S.round+'ラウンドで勝利'+(S.bonus?'　HP＋'+S.bonus:'')}</p>
- ${winShadow()}<div class="stats">${[[S.wins,'勝利'],[S.damage,'総ダメージ'],[S.best,'最大の一撃'],[S.chains,'連鎖成立'],[S.bursts,'共鳴解放'],[S.rounds,'ラウンド']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>${S.discovered?.length?btn('bonds run','発見録　今回の探索 '+S.discovered.length+'種　›','syStats'):''}${final?label(styles[S.hero][0],levels[S.level]+'　迎撃 '+S.breaks+'回')+floors.map((n,i)=>{let r=S.route.filter(a=>a[0]===i);return r.length?`<p class="path">${i+1}F　${r.map(pathName).join(' › ')}</p>`:''}).join(''):''}`;
- bar.innerHTML=final?primary('home','新しい探索へ'):primary('claim',S.shadow?'追加強化を選ぶ　›':nextLoot(S))
-}
+
 function draw(){
  musicUpdate();
  document.body.dataset.phase=S.phase;
  const theme=document.querySelector('meta[name="theme-color"]');
  if(theme)theme.content=S.phase==='home'?'#0a1240':'#f4f6fc';document.body.classList.toggle('reduced',!prefs.motion);
  if(S.phase==='home')title();
- else if(S.phase==='map'){map();fitPage()}
+ else if(S.phase==='map')map();
  else if(S.phase==='plan')battle();
  else if(S.phase==='reward')rewardPage();
  else if(['relic','event','tower','shrine'].includes(S.phase))roomPage();
- else results();
+ else walkResult();
  if(!stored)bar.insertAdjacentHTML('beforeend','<small>この環境では中断データを保存できません。</small>')
 }
 
@@ -1708,7 +2030,7 @@ function statBar(hp,max,after,enemy=false){
  return `<div class="meterLine ${enemy?'scarlet':''}"><i style="width:${Math.min(end,base)}%"></i><em style="left:${Math.min(end,base)}%;width:${Math.abs(end-base)}%" class="${end>base?'mend':''}"></em></div>`
 }
 function arena(b,f,x){
- const id=S.hero,foe=foes[b.e][0],kind=b.rage?'第二形態':b.shadow?'乱入戦':b.e<4?'門番':b.e>=8?'強敵':'守護者';
+ const id=S.hero,foe=foes[b.e][0],kind=b.rage?'第二形態':b.shadow?'乱入戦':isBoss(b.e)?'門番':b.e>=8?'強敵':'守護者';
  const power=b.burst?(f?'解放中':'解除'):b.meter===5?(f?'満タン':'解放'):'共鳴';
  const stats=(enemy,title,hp,max,end,pairs)=>`<div class="${enemy?'beast':'ally'}">
  <div class="row tally">${enemy?btn('foe',title+' <i>i</i>','tagsUp'):'<strong class="tagsUp">'+title+'</strong>'}
@@ -1964,7 +2286,7 @@ document.addEventListener('change',e=>{if(e.target.dataset.volume==='fxVolume')s
 let frameProgress=0;
 const hitMoment=.31,clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 function fitPage(){
- if(S.phase!=='map'&&S.phase!=='plan')return;
+ if(S.phase!=='plan')return;
  const mapMode=S.phase==='map', scene=mapMode?$('.mapTop .land'):$('.stage');
  const bottom=mapMode?($('.path')||$('.mapTiles')):$('#hint');
  if(!scene||!bottom)return;
@@ -2205,7 +2527,7 @@ async function play(){
   }
  }
  playing=false;current=null;paused=false;afterRound(out);
- if(S.phase==='victory'||S.phase==='win')sound('victory');else if(S.phase==='lose')sound('lose')
+ if(['pass','victory','win'].includes(S.phase))sound('victory');else if(S.phase==='lose')sound('lose')
 }
 
 
@@ -2215,21 +2537,18 @@ function popup(title,html){
 }
 function closePop(){sheet.hidden=true;root.inert=false;bar.inert=false;document.body.classList.remove('open');panel.innerHTML=''}
 const catalogue=list=>`<div class="grid3">${list.map(c=>tile(c)).join('')}</div>`;
-function relicInfo(){return S.relics.length?S.relics.map(id=>`<p><b class="gold">${trinkets[id][0]}</b>　${trinkets[id][1]}</p>`).join(''):'<p>遺物は未取得です。</p>'}
+function relicInfo(){return (S.floor>=4?traitNote():'')+(S.relics.length?S.relics.map(id=>`<p><b class="gold">${trinkets[id][0]}</b>　${trinkets[id][1]}</p>`).join(''):'<p>遺物は未取得です。</p>')}
 function showMenu(){
- popup('設定',`<p>Ver.0.15　${installMessage}<br>${stored?'端末に自動保存':'保存できない環境です'}</p>
+ popup('設定',`<p>CHRONOLITH　Ver.0.16　${installMessage}<br>${S.phase!=='home'?levels[S.level]+'　全'+S.depth+'層　合計'+S.totalSteps+'手<br>':''}${stored?'端末に自動保存':'保存できない環境です'}</p>
  ${soundPanel()}${btn('motion','戦闘アニメーション　'+(prefs.motion?'オン':'オフ'),'option')}
- ${btn('bonds all','発見録','option')}${btn('book','カード図鑑　'+ids.length+'種','option')}${btn('help','遊び方','option')}
+ ${btn('bonds all','発見録','option')}${!playing?btn('archive '+(S.depth||prefs.depth),ico('trophy')+' 探索記録','option'):''}${btn('book','カード図鑑　'+ids.length+'種','option')}${btn('help','遊び方','option')}
  ${S.phase!=='home'&&!playing?btn('restart','探索をやり直す','option coral'):''}`)
 }
 function help(){
- popup('遊び方',`<p>4つの階層で門番を倒すとクリアです。HPが0になると、その探索は終了します。</p>
- <h3>探索</h3><p>各層で6部屋から原則3回まで訪問できます。門番にはいつでも挑めます。部屋をタップすると、入る前に内容を確認できます。時間の神殿では過去の部屋を開き直せます。</p>
- <h3>門番の影</h3><p>各層の3回の探索には、門番が初回に放つ攻撃2つと、最初のラウンドでAPが1増える「先手」が割り当てられます。予定表をタップすると詳細が見られます。部屋に入るかデッキ調整を確定すると予定が進みます。門番戦自体は先手の対象外です。</p>
- <p>門番の攻撃が予告されている回は、守護者の間と封印の間で乱入を選べます。毎ラウンド「影」の攻撃が追加されます。同じSTEPで連鎖攻撃を決めると迎撃できます。</p>
- <p>勝つと門番の最初のラウンドからその攻撃が消え、通常の報酬に加えてカードを1枚強化できます。守護者の間は3択、封印の間は全8種から選べます。強化の付け替えも可能です。乱入は各層1回限りです。</p>
- <h3>デッキ調整</h3><p>探索画面から強化・交換・追加・除去を選べます。候補を見るだけなら無料。確定すると部屋の代わりに探索回数を1回使います。調整後や次の階層で候補が変わります。</p>
- <p>通常の強化は基礎強化と2種類の追加効果から選びます。＋は基本値を上げたカード、◇は使った直後に追加効果を発動するカードです。強化は1枚に1つ。交換・改変・複製で引き継がれます。</p><p>工房では全8種から強化を選び直せます。合成では同名2枚を消費し、選んだ強化を1つ持つ同名カード1枚を作ります。</p>
+ popup('遊び方',`<p>1層は固定の地図、4層と8層は施設や強敵の配置が変わる探索です。第5層以降と極限では、橋は3手ごとに一度だけ逆回転します。デッキ・遺物・HP・共鳴を次の層へ持ち越します。</p>${routeGuide}
+ <h3>探索者の特性</h3><p>8層コースでは第5層から、選んだ探索者の特性が加わります。コース詳細とデッキ画面で確認できます。</p>${traitNote(S.hero??prefs.hero,true)}
+ <h3>デッキ調整</h3><p>出発地点、工房、宝物庫でそれぞれ1回ずつ変更できます。確定せずに戻っても候補は残ります。</p>
+ <p>通常の強化は基礎強化と2種類の追加効果から選びます。＋は基本値を上げたカード、◇は使った直後に追加効果を発動するカードです。強化は1枚に1つ。交換・複製で引き継がれます。</p><p>工房では全8種から強化を選び直せます。合成では同名2枚を消費し、選んだ強化を1つ持つ同名カード1枚を作ります。</p>
  <h3>6 STEPの攻防</h3><p>手札を下段へドラッグ。または手札を選んでマスをタップ。タップで選択中は、連鎖や迎撃が成立する空きマスに表示が出ます。配置したカード同士は交換できます。マスを2度タップすると手札に戻ります。引き直しは1戦1回です。</p>
  <p>1ラウンドは原則4 AP。同じ枠では自分が先に動きます。上段の数字は攻撃・盾・回復の予告です。遅延で6枠を超えた敵行動は消えます。6ラウンド目から敵の攻撃力は毎回2ずつ上がります。</p>
  <h3>発見録</h3><p>戦闘で発動したシナジーだけを記録します。初めての効果は行動を実行するまで予測に含まれません。記録は次の探索にも残ります。</p>
@@ -2254,7 +2573,15 @@ function act(key){
  if(action==='risk'||(action==='enter'&&i===6))sound('ready');
  switch(action){
  case 'bonds':openBonds(id);break;
- case 'hero':case 'level':prefs[action]=i;store(prefKey,prefs);draw();break;
+ case 'archive':archive(i,...key.split(' ').slice(2).map(Number));break;
+ case 'trail':travelLog();break;
+ case 'advance':descend();break;
+ case 'difficulty':difficultyInfo(prefs.level);break;
+ case 'coursehelp':courseInfo();break;
+ case 'hero':case 'depth':case 'level':
+  if(S.phase!=='home')return;
+  if(action==='level'&&i===3&&!unlocked())return difficultyInfo(3);
+  prefs[action]=i;store(prefKey,prefs);draw();break;
  case 'sound':case 'music':toggleSound(action);break;
  case 'listen':audioGesture();clearEffects();sound(id,1,1,.021);break;
  case 'motion':prefs.motion=!prefs.motion;store(prefKey,prefs);draw();showMenu();break;
@@ -2264,7 +2591,7 @@ function act(key){
  case 'speed':closePop();prefs.speed=[1.5,1,.48][i];store(prefKey,prefs);factor=1;draw();break;
  case 'skip':paused=false;factor=10;break;
  case 'pause':paused=!paused;factor=1;draw();break;
- case 'start':start();break;
+ case 'start':if(S.phase==='home')start();break;
  case 'menu':showMenu();break;
  case 'help':help();break;
  case 'restart':popup('今回の探索を終了しますか？','<p>デッキや遺物をリセットして初期デッキの選択に戻ります。</p>'+primary('home','終了して戻る'));break;
@@ -2275,23 +2602,21 @@ function act(key){
  case 'piles':popup('山札と捨札',label('山札（順不同）')+catalogue([...S.draw].sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)))+label('捨札')+catalogue(S.discard));break;
  case 'book':popup('カード図鑑',kinds.map(tag=>label(tag+'属性')+catalogue(ids.filter(id=>cards[id].tag===tag).map(id=>make(id)))).join(''));break;
  case 'initial':popup(styles[prefs.hero][0],catalogue(styles[prefs.hero][2].split(' ').map(id=>make(id))));break;
- case 'schedule':pulseInfo();break;
- case 'risk':closePop();enter(i,true);break;
- case 'visit':visit(i);break;
- case 'enter':closePop();enter(i);break;
+ case 'isle':chooseTile(i);break;
+ case 'clockinfo':if(S.phase==='map')seeRules();break;
+ case 'span':closePop();bindRoad(i);break;
+ case 'gatefight':closePop();gateFight();break;
+ case 'stay':waitHere();break;
+ case 'walk':go();break;
+ case 'cancelDest':remap();draw();break;
  case 'back':backMap();break;
- case 'rewind':rewind(i);break;
- case 'convert':reward('convert',[id]);break;
- case 'event':chooseEvent(i);break;
  case 'relic':takeRelic(id);sound('loot');break;
- case 'leave':if(!S.rewarded&&S.origin!=='field')popup('変更せず進みますか？','<p>今回の変更機会を使わずに先へ進みます。</p>'+primary('skipEdit','変更せず進む'));else leaveReward();break;
- case 'skipEdit':closePop();leaveReward();break;
+ case 'leave':leaveReward();break;
  case 'claim':claim();break;
- case 'field':fieldEdit();break;
  case 'tasks':switchMode('');break;
  case 'task':switchMode(id);break;
  case 'tag':if(S.phase==='reward'&&(id==='all'||kinds.includes(id))){tagFilter=id;draw()}break;
- case 'repick':if(task==='convert')change('shrine');else{pick=null;draw();window.scrollTo(0,0)}break;
+ case 'repick':pick=null;draw();window.scrollTo(0,0);break;
  case 'card':lookCard(id);break;
  case 'add':closePop();modify(id);break;
  case 'target':confirmEdit(i);break;
@@ -2373,12 +2698,14 @@ draw();
 
 
 
+
 let installMessage='オフラインの準備中';
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{
  installMessage='オフライン準備完了';if(S.phase==='home'&&sheet.hidden&&!load(STORE+'-ready'))toast(installMessage);store(STORE+'-ready',true)
  }).catch(()=>{installMessage='オフライン起動の準備に失敗しました。接続して再読み込みしてください。'})
 }else installMessage='この環境ではオフライン起動を設定できません。';
+
 
 
 </script></body></html>
